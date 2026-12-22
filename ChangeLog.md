@@ -19,6 +19,8 @@
 - Add boundary and cross-process regression tests, BlueStyle tooling, and CI coverage.
 - Compile Windows launchers with relative staging paths for Unicode directories;
   use platform-specific pseudo-terminal commands in launcher integration tests.
+- Test canonical paths and permission wrappers against their documented contracts
+  across platforms; document advisory permission-query limitations on Windows.
 
 ## Earlier development
 

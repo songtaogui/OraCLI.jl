@@ -47,6 +47,12 @@ end
     V_path_writable()
 
 Return a ValidatorSpec that checks `iswritable(String(x))`.
+
+This is Julia's advisory permission query, not an attempt to open or modify the path.
+Its result depends on the Julia version and operating system; Windows ACLs may not
+be represented accurately, including false negatives for writable files. Do not use
+it as an authorization boundary or as a substitute for handling actual I/O errors.
+The file/directory writable and creatable validators inherit this limitation.
 """
 function V_path_writable()
     return ValidatorSpec(
@@ -93,6 +99,8 @@ end
 Return a ValidatorSpec that checks whether `String(x)` equals its canonical `realpath`.
 
 Path must exist.
+An absolute path is not necessarily canonical: symlinked temporary directories,
+Windows short names, and filename case can differ from the spelling of `realpath`.
 """
 function V_path_real()
     ValidatorSpec(

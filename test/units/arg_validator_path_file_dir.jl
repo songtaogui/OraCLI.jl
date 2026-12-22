@@ -35,7 +35,8 @@
         @test !validator_fn(V_path_isdir())(f)
 
         @test validator_fn(V_path_readable())(f)
-        @test validator_fn(V_path_writable())(f)
+        @test validator_fn(V_path_writable())(f) == iswritable(f)
+        @test !validator_fn(V_path_writable())(joinpath(d, "missing.txt"))
 
         julia_path = joinpath(Sys.BINDIR, Base.julia_exename())
         @test validator_fn(V_path_executable())(julia_path)
@@ -47,7 +48,8 @@
         @test validator_fn(V_path_nottraversal())("a/b/c.txt")
         @test !validator_fn(V_path_nottraversal())("../a.txt")
 
-        @test validator_fn(V_path_real())(abspath(f))
+        @test validator_fn(V_path_real())(realpath(f))
+        @test validator_fn(V_path_real())(abspath(f)) == (abspath(f) == realpath(f))
 
         @test validator_fn(V_path_nonblank())("abc")
         @test !validator_fn(V_path_nonblank())("   ")
@@ -91,14 +93,16 @@
 
         # ---------- file ----------
         @test validator_fn(V_file_readable())(f)
-        @test validator_fn(V_file_writable())(f)
+        @test validator_fn(V_file_writable())(f) == iswritable(f)
+        @test !validator_fn(V_file_writable())(d)
         @test validator_fn(V_file_executable())(julia_path)
 
-        @test validator_fn(V_file_creatable())(joinpath(d, "newfile.txt"))
+        @test validator_fn(V_file_creatable())(joinpath(d, "newfile.txt")) == iswritable(d)
         @test !validator_fn(V_file_creatable())(joinpath(d, "missing_dir", "newfile.txt"))
 
-        @test validator_fn(V_file_output_safe())(joinpath(d, "new_out.txt"))
-        @test validator_fn(V_file_output_safe())(f)
+        @test validator_fn(V_file_output_safe())(joinpath(d, "new_out.txt")) ==
+            iswritable(d)
+        @test validator_fn(V_file_output_safe())(f) == iswritable(f)
         @test !validator_fn(V_file_output_safe())(d)
 
         @test validator_fn(V_file_nonempty())(f)
@@ -123,7 +127,8 @@
 
         # ---------- dir ----------
         @test validator_fn(V_dir_readable())(d)
-        @test validator_fn(V_dir_writable())(d)
+        @test validator_fn(V_dir_writable())(d) == iswritable(d)
+        @test !validator_fn(V_dir_writable())(f)
 
         @test validator_fn(V_dir_contains("a.txt"))(d)
         @test validator_fn(
@@ -150,8 +155,8 @@
             d
         )
 
-        @test validator_fn(V_dir_creatable())(d)
-        @test validator_fn(V_dir_creatable())(joinpath(d, "new_subdir"))
+        @test validator_fn(V_dir_creatable())(d) == iswritable(d)
+        @test validator_fn(V_dir_creatable())(joinpath(d, "new_subdir")) == iswritable(d)
         @test !validator_fn(V_dir_creatable())(joinpath(d, "missing_parent", "new_subdir"))
 
         @test validator_fn(V_dir_empty())(emptydir)

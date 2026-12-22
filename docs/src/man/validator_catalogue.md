@@ -80,6 +80,15 @@ Check string shapes and content. URL/email/UUID predicates are syntactic checks,
 
 Keep lexical checks separate from filesystem checks. `V_path_nottraversal` rejects original `..` components; `V_path_within` resolves existing paths and symlinks. Neither prevents time-of-check/time-of-use races.
 
+Permission validators delegate to Julia's `isreadable`, `iswritable`, and
+`isexecutable` queries without probing by creating or opening files. Results are
+advisory and depend on Julia/platform permission handling. In particular, Windows
+ACL handling may produce false negatives for writable files. The writable,
+creatable, and output-safe file/directory validators inherit this limitation;
+handle actual I/O errors in application code rather than treating them as an
+authorization check. `V_path_real` requires the exact canonical spelling returned
+by `realpath`, not merely an absolute path.
+
 - `V_path_exists()`: Return a ValidatorSpec that checks `ispath(String(x))`.
 - `V_path_absent()`: Return a ValidatorSpec that checks `!ispath(String(x))`.
 - `V_path_isfile()`: Return a ValidatorSpec that checks `isfile(String(x))`.
