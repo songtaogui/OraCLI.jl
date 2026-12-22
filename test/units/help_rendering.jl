@@ -1,21 +1,38 @@
-using Test
-using Oracli
 
 @testset "help rendering templates" begin
     def = CliDef(
-        cmd_name = "demo",
-        description = "Demo command for help output.",
-        epilog = "End of help.",
-        args = ArgDef[
+        cmd_name="demo",
+        description="Demo command for help output.",
+        epilog="End of help.",
+        args=ArgDef[
             ArgDef(kind=AK_POS_REQUIRED, name=:src, T=String, help="Source file"),
-            ArgDef(kind=AK_OPTION, name=:port, T=Int, flags=["-p", "--port"], required=true, help="Port value"),
-            ArgDef(kind=AK_FLAG, name=:verbose, T=Bool, flags=["-v", "--verbose"], help="Verbose mode"),
-            ArgDef(kind=AK_OPTION_MULTI, name=:tag, T=String, flags=["-t", "--tag"], help="Tags")
+            ArgDef(
+                kind=AK_OPTION,
+                name=:port,
+                T=Int,
+                flags=["-p", "--port"],
+                required=true,
+                help="Port value",
+            ),
+            ArgDef(
+                kind=AK_FLAG,
+                name=:verbose,
+                T=Bool,
+                flags=["-v", "--verbose"],
+                help="Verbose mode",
+            ),
+            ArgDef(
+                kind=AK_OPTION_MULTI,
+                name=:tag,
+                T=String,
+                flags=["-t", "--tag"],
+                help="Tags",
+            ),
         ],
-        subcommands = SubcommandDef[
+        subcommands=SubcommandDef[
             SubcommandDef(name="run", description="Run job"),
-            SubcommandDef(name="list", description="List jobs")
-        ]
+            SubcommandDef(name="list", description="List jobs"),
+        ],
     )
 
     @testset "default template" begin
@@ -43,9 +60,7 @@ using Oracli
     end
 
     @testset "colored template" begin
-        tpl = build_help_template(
-            style = HELP_COLORED
-        )
+        tpl = build_help_template(style=HELP_COLORED)
         txt = render_help(def; template=tpl)
 
         @test occursin("\e[", txt)
@@ -56,11 +71,11 @@ using Oracli
 
     @testset "fallback usage line" begin
         def2 = CliDef(
-            cmd_name = "app",
-            args = ArgDef[
+            cmd_name="app",
+            args=ArgDef[
                 ArgDef(kind=AK_FLAG, name=:v, T=Bool, flags=["-v"]),
                 ArgDef(kind=AK_POS_REQUIRED, name=:x, T=String),
-            ]
+            ],
         )
 
         txt2 = render_help(def2)
@@ -69,13 +84,11 @@ using Oracli
 
     @testset "fallback usage with subcommands" begin
         def3 = CliDef(
-            cmd_name = "tool",
-            args = ArgDef[
-                ArgDef(kind=AK_FLAG, name=:verbose, T=Bool, flags=["-v", "--verbose"])
-            ],
-            subcommands = SubcommandDef[
-                SubcommandDef(name="run", description="Run")
-            ]
+            cmd_name="tool",
+            args=ArgDef[ArgDef(
+                kind=AK_FLAG, name=:verbose, T=Bool, flags=["-v", "--verbose"]
+            )],
+            subcommands=SubcommandDef[SubcommandDef(name="run", description="Run")],
         )
 
         txt3 = render_help(def3)
@@ -84,25 +97,25 @@ using Oracli
 
     @testset "classic formatting overrides" begin
         fmt = HelpFormatOptions(
-            required_style = HLS_HIDDEN,
-            default_style = HLS_HIDDEN,
-            type_style = HLS_HIDDEN,
-            count_style = HLS_HIDDEN,
-            show_option_metavar = false,
-            wrap_description = true,
-            wrap_epilog = true,
-            wrap_width = 40,
+            required_style=HLS_HIDDEN,
+            default_style=HLS_HIDDEN,
+            type_style=HLS_HIDDEN,
+            count_style=HLS_HIDDEN,
+            show_option_metavar=false,
+            wrap_description=true,
+            wrap_epilog=true,
+            wrap_width=40,
         )
 
         tpl = build_help_template(
-            style = HELP_PLAIN,
-            format = fmt,
-            indent_item = 4,
-            indent_text = 8,
-            section_gap = false,
-            title_usage = "USAGE:",
-            title_options = "OPTIONS:",
-            title_subcommands = "CMDS:"
+            style=HELP_PLAIN,
+            format=fmt,
+            indent_item=4,
+            indent_text=8,
+            section_gap=false,
+            title_usage="USAGE:",
+            title_options="OPTIONS:",
+            title_subcommands="CMDS:",
         )
 
         txt = render_help(def; template=tpl)
@@ -120,10 +133,7 @@ using Oracli
     end
 
     @testset "inline item help and inline meta" begin
-        tpl = build_help_template(
-            style = HELP_PLAIN,
-            wrap_width = 100
-        )
+        tpl = build_help_template(style=HELP_PLAIN, wrap_width=100)
 
         txt = render_help(def; template=tpl)
 
@@ -137,11 +147,21 @@ using Oracli
 
     @testset "default value metadata rendering" begin
         def2 = CliDef(
-            cmd_name = "demo",
-            args = ArgDef[
-                ArgDef(kind=AK_POS_OPTIONAL, name=:mode, T=String, default="fast", help="Mode"),
-                ArgDef(kind=AK_OPTION, name=:port, T=Int, flags=["-p", "--port"], default=8080, required=false, help="Port")
-            ]
+            cmd_name="demo",
+            args=ArgDef[
+                ArgDef(
+                    kind=AK_POS_OPTIONAL, name=:mode, T=String, default="fast", help="Mode"
+                ),
+                ArgDef(
+                    kind=AK_OPTION,
+                    name=:port,
+                    T=Int,
+                    flags=["-p", "--port"],
+                    default=8080,
+                    required=false,
+                    help="Port",
+                ),
+            ],
         )
 
         txt = render_help(def2)
@@ -153,10 +173,14 @@ using Oracli
 
     @testset "count metadata rendering" begin
         def2 = CliDef(
-            cmd_name = "demo",
-            args = ArgDef[
-                ArgDef(kind=AK_COUNT, name=:verbose, T=Int, flags=["-v", "--verbose"], help="Increase verbosity")
-            ]
+            cmd_name="demo",
+            args=ArgDef[ArgDef(
+                kind=AK_COUNT,
+                name=:verbose,
+                T=Int,
+                flags=["-v", "--verbose"],
+                help="Increase verbosity",
+            )],
         )
 
         txt = render_help(def2)
@@ -167,27 +191,22 @@ using Oracli
 
     @testset "show_option_metavar toggle" begin
         def2 = CliDef(
-            cmd_name = "demo",
-            args = ArgDef[
-                ArgDef(kind=AK_OPTION, name=:port, T=Int, flags=["-p", "--port"], help="Port")
-            ]
+            cmd_name="demo",
+            args=ArgDef[ArgDef(
+                kind=AK_OPTION, name=:port, T=Int, flags=["-p", "--port"], help="Port"
+            )],
         )
 
-        txt1 = render_help(def2; 
-            template=build_help_template(
-                style = HELP_PLAIN,
-                show_option_metavar = true
-            )
+        txt1 = render_help(
+            def2; template=build_help_template(style=HELP_PLAIN, show_option_metavar=true)
         )
         @test occursin("<int", lowercase(txt1))
 
         txt2 = render_help(
-            def2; template=build_help_template(
-                HelpTemplateOptions(
-                    style = HELP_PLAIN,
-                    show_option_metavar = false
-                )
-            )
+            def2;
+            template=build_help_template(
+                HelpTemplateOptions(style=HELP_PLAIN, show_option_metavar=false)
+            ),
         )
         @test occursin("-p, --port", txt2)
         @test !occursin("<port>", lowercase(txt2))
@@ -196,18 +215,14 @@ using Oracli
     @testset "wrap description and epilog" begin
         long_desc = "This is a very long description intended to verify wrapping behavior in the help renderer."
         long_epilog = "This is a very long epilog intended to verify wrapping behavior in the help renderer."
-        def2 = CliDef(
-            cmd_name = "demo",
-            description = long_desc,
-            epilog = long_epilog
-        )
+        def2 = CliDef(cmd_name="demo", description=long_desc, epilog=long_epilog)
 
-        txt = render_help(def2; template=build_help_template(
-            style = HELP_PLAIN,
-            wrap_description = true,
-            wrap_epilog = true,
-            wrap_width = 40
-        ))
+        txt = render_help(
+            def2;
+            template=build_help_template(
+                style=HELP_PLAIN, wrap_description=true, wrap_epilog=true, wrap_width=40
+            ),
+        )
 
         @test occursin("This is a very long description", txt)
         @test occursin("This is a very long epilog", txt)
@@ -215,13 +230,16 @@ using Oracli
     end
 
     @testset "custom titles" begin
-        txt = render_help(def; template=build_help_template(
-            style = HELP_PLAIN,
-            title_usage = "USAGE:",
-            title_positionals = "ARGS:",
-            title_options = "FLAGS:",
-            title_subcommands = "COMMANDS:"
-        ))
+        txt = render_help(
+            def;
+            template=build_help_template(
+                style=HELP_PLAIN,
+                title_usage="USAGE:",
+                title_positionals="ARGS:",
+                title_options="FLAGS:",
+                title_subcommands="COMMANDS:",
+            ),
+        )
 
         @test occursin("USAGE:", txt)
         @test occursin("ARGS:", txt)
@@ -237,11 +255,7 @@ using Oracli
 
     @testset "build_help_template builds from overrides" begin
         tpl = build_help_template(
-            HelpTemplateOptions(
-                style = HELP_PLAIN,
-                title_usage = "USAGE:",
-                wrap_width = 88
-            )
+            HelpTemplateOptions(style=HELP_PLAIN, title_usage="USAGE:", wrap_width=88)
         )
 
         txt = render_help(def; template=tpl)
@@ -249,4 +263,3 @@ using Oracli
         @test occursin("<Int", txt)
     end
 end
-

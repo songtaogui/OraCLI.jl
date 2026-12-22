@@ -1,35 +1,33 @@
-using Test
-using Oracli
 
 @CMD_MAIN AppCmdForTest begin
     @CMD_DESC "Main app command"
-    @ARG_FLAG global "-g" "--global" help="Global switch"
+    @ARG_FLAG global "-g" "--global" help = "Global switch"
 
     @CMD_SUB "run" "Run subcommand" begin
-        @ARG_REQ Int id "-i" "--id" help="Task id"
-        @ARG_FLAG dry "--dry" help="Dry run"
+        @ARG_REQ Int id "-i" "--id" help = "Task id"
+        @ARG_FLAG dry "--dry" help = "Dry run"
     end
 
     @CMD_SUB "echo" begin
         @CMD_DESC "Echo subcommand"
-        @POS_REQ String text help="Text"
+        @POS_REQ String text help = "Text"
         @ALLOW_EXTRA
     end
 end
 
 @CMD_MAIN OnlySubcommandsForTest begin
     @CMD_SUB "run" "Run subcommand" begin
-        @ARG_REQ Int id "-i" "--id" help="Task id"
+        @ARG_REQ Int id "-i" "--id" help = "Task id"
     end
 end
 
 @CMD_MAIN GlobalAfterSubcommandForTest begin
-    @ARG_OPT Float64 ratio "-r" "--ratio" help="Global ratio" default=1.0
-    @ARG_FLAG verbose "-v" "--verbose" help="Verbose"
+    @ARG_OPT Float64 ratio "-r" "--ratio" help = "Global ratio" default = 1.0
+    @ARG_FLAG verbose "-v" "--verbose" help = "Verbose"
 
     @CMD_SUB "run" "Run subcommand" begin
-        @ARG_REQ String format "-f" "--format" help="Format"
-        @POS_OPT String output help="Output"
+        @ARG_REQ String format "-f" "--format" help = "Format"
+        @POS_OPT String output help = "Output"
     end
 end
 
@@ -113,11 +111,15 @@ end
     end
 
     @testset "unknown option is not consumed as positional" begin
-        @test_throws Oracli.ArgParseError parse_cli(GlobalAfterSubcommandForTest, ["run", "-f", "ABC", "--unknown"])
+        @test_throws Oracli.ArgParseError parse_cli(
+            GlobalAfterSubcommandForTest, ["run", "-f", "ABC", "--unknown"]
+        )
     end
 
     @testset "subcommand unknown option is not consumed as positional" begin
-        @test_throws Oracli.ArgParseError parse_cli(GlobalAfterSubcommandForTest, ["run", "-f", "ABC", "-x", "out.txt"])
+        @test_throws Oracli.ArgParseError parse_cli(
+            GlobalAfterSubcommandForTest, ["run", "-f", "ABC", "-x", "out.txt"]
+        )
     end
 
     @testset "dash-like positional still requires explicit separator" begin

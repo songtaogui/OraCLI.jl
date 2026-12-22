@@ -1,5 +1,3 @@
-using Test
-using Oracli
 
 @testset "run_cli and error surfaces" begin
     @testset "help exception path" begin
@@ -20,7 +18,7 @@ using Oracli
         err = IOBuffer()
         seen = Ref(false)
 
-        code = run_cli(io=out, err_io=err, on_error = e -> (seen[] = e isa ArgParseError)) do
+        code = run_cli(io=out, err_io=err, on_error=e -> (seen[] = e isa ArgParseError)) do
             throw(ArgParseError("bad input"))
         end
 

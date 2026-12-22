@@ -15,5 +15,7 @@
     @test !validator_fn(V_cmd_version_gt(v; vcmd="--version", vreg=vreg))("julia")
     @test !validator_fn(V_cmd_version_lt(v; vcmd="--version", vreg=vreg))("julia")
 
-    @test !validator_fn(V_cmd_version_ge(v; vcmd="--version", vreg=vreg))("definitely_nonexistent_command_12345")
+    @test !validator_fn(V_cmd_version_ge(v; vcmd="--version", vreg=vreg))(
+        "definitely_nonexistent_command_12345"
+    )
 end

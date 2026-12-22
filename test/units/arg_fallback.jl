@@ -2,7 +2,7 @@
 @testset "fallback on optional option arguments" begin
     @CMD_MAIN FallbackOptCli begin
         @ARG_OPT String b "--b"
-        @ARG_OPT String a "--a" fallback=b
+        @ARG_OPT String a "--a" fallback = b
     end
 
     @test parse_cli(FallbackOptCli, ["--a", "x"]).a == "x"
@@ -24,7 +24,7 @@ end
 @testset "fallback on optional positional arguments" begin
     @CMD_MAIN FallbackPosCli begin
         @POS_OPT String b
-        @POS_OPT String a fallback=b
+        @POS_OPT String a fallback = b
     end
 
     r1 = parse_cli(FallbackPosCli, ["bbb"])
@@ -42,9 +42,9 @@ end
 
 @testset "fallback uses final value of target" begin
     @CMD_MAIN FallbackChainCli begin
-        @ARG_OPT String c "--c" default="c_value"
-        @ARG_OPT String b "--b" fallback=c
-        @ARG_OPT String a "--a" fallback=b
+        @ARG_OPT String c "--c" default = "c_value"
+        @ARG_OPT String b "--b" fallback = c
+        @ARG_OPT String a "--a" fallback = b
     end
 
     r = parse_cli(FallbackChainCli, String[])
@@ -53,11 +53,10 @@ end
     @test r.a == "c_value"
 end
 
-
 @testset "fallback prefers CLI/env/default before fallback" begin
     @CMD_MAIN FallbackPriorityCli begin
-        @ARG_OPT String b "--b" default="BDEF"
-        @ARG_OPT String a "--a" default="ADEF" fallback=b
+        @ARG_OPT String b "--b" default = "BDEF"
+        @ARG_OPT String a "--a" default = "ADEF" fallback = b
     end
 
     r1 = parse_cli(FallbackPriorityCli, String[])
@@ -77,7 +76,7 @@ end
     err1 = try
         @eval begin
             @CMD_MAIN FallbackUnknownCli begin
-                @ARG_OPT String a "--a" fallback=b
+                @ARG_OPT String a "--a" fallback = b
             end
         end
         nothing
@@ -104,7 +103,7 @@ end
     err3 = try
         @eval begin
             @CMD_MAIN FallbackBadTargetCli begin
-                @ARG_OPT String a "--a" fallback=r
+                @ARG_OPT String a "--a" fallback = r
                 @POS_REST String r
             end
         end
@@ -114,13 +113,15 @@ end
     end
 
     @test err3.error isa ArgumentError
-    @test occursin("fallback target must be a value-bearing non-rest argument", sprint(showerror, err3))
+    @test occursin(
+        "fallback target must be a value-bearing non-rest argument", sprint(showerror, err3)
+    )
 
     err4 = try
         @eval begin
             @CMD_MAIN FallbackCycleCli begin
-                @ARG_OPT String a "--a" fallback=b
-                @ARG_OPT String b "--b" fallback=a
+                @ARG_OPT String a "--a" fallback = b
+                @ARG_OPT String b "--b" fallback = a
             end
         end
         nothing

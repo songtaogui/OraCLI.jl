@@ -1,0 +1,6 @@
+name = "PrecompileProbe"
+uuid = "f645e458-8082-43cb-a21f-4b90c588984a"
+version = "0.1.0"
+
+[deps]
+Oracli = "67ca3c63-b4b2-4ee3-a21a-d0ea65885ced"

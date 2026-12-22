@@ -126,13 +126,29 @@
         @test validator_fn(V_dir_writable())(d)
 
         @test validator_fn(V_dir_contains("a.txt"))(d)
-        @test validator_fn(V_dir_contains(["a.txt", "empty.txt"]; kind=:file, require_all=true))(d)
+        @test validator_fn(
+            V_dir_contains(["a.txt", "empty.txt"]; kind=:file, require_all=true)
+        )(
+            d
+        )
         @test validator_fn(V_dir_contains(["sub"]; kind=:subdir, require_all=true))(d)
         @test !validator_fn(V_dir_contains("not_exist.txt"))(d)
 
-        @test validator_fn(V_dir_contains_glob("*.txt"; min_count=2, max_count=10, recursive=false))(d)
-        @test !validator_fn(V_dir_contains_glob("*.txt"; min_count=3, max_count=10, recursive=false))(subdir)
-        @test validator_fn(V_dir_contains_glob("sub/*.txt"; min_count=1, max_count=2, recursive=true))(d)
+        @test validator_fn(
+            V_dir_contains_glob("*.txt"; min_count=2, max_count=10, recursive=false)
+        )(
+            d
+        )
+        @test !validator_fn(
+            V_dir_contains_glob("*.txt"; min_count=3, max_count=10, recursive=false)
+        )(
+            subdir
+        )
+        @test validator_fn(
+            V_dir_contains_glob("sub/*.txt"; min_count=1, max_count=2, recursive=true)
+        )(
+            d
+        )
 
         @test validator_fn(V_dir_creatable())(d)
         @test validator_fn(V_dir_creatable())(joinpath(d, "new_subdir"))

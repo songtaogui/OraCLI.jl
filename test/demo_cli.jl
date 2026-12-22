@@ -6,16 +6,16 @@ using Oracli
     @CMD_VERSION "0.1.2"
     @CMD_DESC "Integration test CLI for Oracli.jl"
     @CMD_EPILOG "Use --help on main or subcommands for details."
-    @ARG_OPT Float64 ratio "-r" "--ratio" default=0.5 
+    @ARG_OPT Float64 ratio "-r" "--ratio" default = 0.5
 
     @CMD_SUB "run" "Run a task with positional arguments" begin
         @CMD_USAGE "demo [main-options] run [sub-options] <input> [output] [mode] [extra...]"
         @CMD_EPILOG "Example: demo -t 4 --ratio 0.5 run --format json file.txt"
-        @ARG_REQ   String format   "-f" "--format" help="Required ARG for Run Looooooooooooooooooooooooooooooooooooong"
-        @ARG_OPT String abcd "-a" "--abcd" help="test ENV and Default." env="MYENV" default="MyDefaultString"
+        @ARG_REQ String format "-f" "--format" help = "Required ARG for Run Looooooooooooooooooooooooooooooooooooong"
+        @ARG_OPT String abcd "-a" "--abcd" help = "test ENV and Default." env = "MYENV" default = "MyDefaultString"
         @ALLOW_EXTRA
-        @POS_REQ  String input
-        @POS_OPT  String output default="stdout" env="MYPOSENV"
+        @POS_REQ String input
+        @POS_OPT String output default = "stdout" env = "MYPOSENV"
         @POS_REST String extra
     end
 
@@ -23,7 +23,6 @@ using Oracli
         @ARG_FLAG json "--json"
         @POS_REQ String artifact
     end
-
 end
 
 function print_struct_fields(x)
@@ -44,7 +43,7 @@ end
 
 function run_demo(argv::Vector{String}=ARGS)
     try
-        cfg = parse_cli(DemoCLI, argv; )
+        cfg = parse_cli(DemoCLI, argv;)
         print_struct_fields(cfg)
 
         if cfg.subcommand !== nothing

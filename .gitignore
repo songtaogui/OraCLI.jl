@@ -1,0 +1,12 @@
+docs/Manifest.toml
+docs/build/
+docs/node_modules/
+examples/*/Manifest.toml
+benchmark/Manifest.toml
+tools/Manifest.toml
+*.cov
+*.mem
+Manifest.toml
+test/Manifest.toml
+lcov.info
+coverage/

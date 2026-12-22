@@ -1,9 +1,9 @@
-using Test
-using Oracli
 
 @testset "macro compile-time validation" begin
     @testset "placeholder macros must fail outside CMD_MAIN/CMD_SUB" begin
-        @test_throws ArgumentError macroexpand(@__MODULE__, :(@ARG_FLAG verbose "-v" "--verbose"))
+        @test_throws ArgumentError macroexpand(
+            @__MODULE__, :(@ARG_FLAG verbose "-v" "--verbose")
+        )
         @test_throws ArgumentError macroexpand(@__MODULE__, :(@POS_REQ String src))
         @test_throws ArgumentError macroexpand(@__MODULE__, :(@CMD_DESC "desc"))
     end
@@ -70,14 +70,14 @@ using Oracli
     @testset "help keyword validation" begin
         ex_bad_kw = quote
             @CMD_MAIN BadHelpKw begin
-                @ARG_FLAG a "-a" foo="bar"
+                @ARG_FLAG a "-a" foo = "bar"
             end
         end
         @test_throws ArgumentError macroexpand(@__MODULE__, ex_bad_kw)
 
         ex_dup_help = quote
             @CMD_MAIN BadDupHelp begin
-                @ARG_FLAG a "-a" help="x" help="y"
+                @ARG_FLAG a "-a" help = "x" help = "y"
             end
         end
         @test_throws ArgumentError macroexpand(@__MODULE__, ex_dup_help)

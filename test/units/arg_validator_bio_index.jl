@@ -49,7 +49,8 @@
         open(hisat_ref, "w") do io
             write(io, "x")
         end
-        for e in [".1.ht2", ".2.ht2", ".3.ht2", ".4.ht2", ".5.ht2", ".6.ht2", ".7.ht2", ".8.ht2"]
+        for e in
+            [".1.ht2", ".2.ht2", ".3.ht2", ".4.ht2", ".5.ht2", ".6.ht2", ".7.ht2", ".8.ht2"]
             open(joinpath(d, "genome" * e), "w") do io
                 write(io, "idx")
             end

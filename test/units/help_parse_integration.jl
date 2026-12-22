@@ -2,12 +2,12 @@
 @testset "parse_cli and run_cli help integration" begin
     @CMD_MAIN HelpDemo begin
         @CMD_DESC "Demo command."
-        @ARG_REQ Int port "-p" "--port" help="Port value"
-        @ARG_FLAG verbose "-v" "--verbose" help="Verbose mode"
-        @POS_REQ String src help="Source file"
+        @ARG_REQ Int port "-p" "--port" help = "Port value"
+        @ARG_FLAG verbose "-v" "--verbose" help = "Verbose mode"
+        @POS_REQ String src help = "Source file"
 
         @CMD_SUB "run" "Run job" begin
-            @ARG_FLAG dryrun "--dry-run" help="Dry run"
+            @ARG_FLAG dryrun "--dry-run" help = "Dry run"
         end
     end
 
@@ -16,10 +16,7 @@
             parse_cli(
                 HelpDemo,
                 ["--help"];
-                help=HelpTemplateOptions(
-                    style = HELP_PLAIN,
-                    title_usage = "USAGE:"
-                ),
+                help=HelpTemplateOptions(style=HELP_PLAIN, title_usage="USAGE:"),
             )
             nothing
         catch e
@@ -38,10 +35,7 @@
             parse_cli(
                 HelpDemo,
                 ["run", "--help"];
-                help=HelpTemplateOptions(
-                    style = HELP_PLAIN,
-                    title_usage = "USAGE:",
-                )
+                help=HelpTemplateOptions(style=HELP_PLAIN, title_usage="USAGE:"),
             )
             nothing
         catch e
@@ -60,12 +54,10 @@
 
         code = run_cli(
             () -> parse_cli(
-                HelpDemo,
-                ["--help"];
-                help=HelpTemplateOptions(title_usage = "USAGE:")
+                HelpDemo, ["--help"]; help=HelpTemplateOptions(title_usage="USAGE:")
             );
-            io = out,
-            err_io = errio
+            io=out,
+            err_io=errio,
         )
 
         txt = String(take!(out))
@@ -99,5 +91,4 @@
         @test err isa ArgParseError
         @test occursin("Missing required option --port", err.message)
     end
-
 end

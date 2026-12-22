@@ -1,6 +1,3 @@
-# FILEPATH: test/test_edge_coverage.jl
-using Test
-using Oracli
 
 @testset "edge coverage: macro entry validation" begin
     @testset "CMD_MAIN argument shape checks" begin
@@ -134,7 +131,7 @@ using Oracli
     @testset "help_name and help keyword validation" begin
         ex_help_name_not_allowed = quote
             @CMD_MAIN BadHelpName1 begin
-                @ARG_FLAG v "-v" help_name="VERB"
+                @ARG_FLAG v "-v" help_name = "VERB"
             end
         end
         # actually help_name is allowed for args; this should pass macroexpand
@@ -142,35 +139,35 @@ using Oracli
 
         ex_bad_help_name_type = quote
             @CMD_MAIN BadHelpName2 begin
-                @ARG_REQ Int port "-p" help_name=123
+                @ARG_REQ Int port "-p" help_name = 123
             end
         end
         @test_throws ArgumentError macroexpand(@__MODULE__, ex_bad_help_name_type)
 
         ex_bad_help_name_newline = quote
             @CMD_MAIN BadHelpName3 begin
-                @ARG_REQ Int port "-p" help_name="X\nY"
+                @ARG_REQ Int port "-p" help_name = "X\nY"
             end
         end
         @test_throws ArgumentError macroexpand(@__MODULE__, ex_bad_help_name_newline)
 
         ex_dup_help_name = quote
             @CMD_MAIN BadHelpName4 begin
-                @ARG_REQ Int port "-p" help_name="A" help_name="B"
+                @ARG_REQ Int port "-p" help_name = "A" help_name = "B"
             end
         end
         @test_throws ArgumentError macroexpand(@__MODULE__, ex_dup_help_name)
 
         ex_help_both_forms = quote
             @CMD_MAIN BadHelpBoth begin
-                @POS_REQ String src help="x" "legacy"
+                @POS_REQ String src help = "x" "legacy"
             end
         end
         @test_throws ArgumentError macroexpand(@__MODULE__, ex_help_both_forms)
 
         ex_unknown_kw = quote
             @CMD_MAIN BadUnknownKw begin
-                @POS_REQ String src foo="bar"
+                @POS_REQ String src foo = "bar"
             end
         end
         @test_throws ArgumentError macroexpand(@__MODULE__, ex_unknown_kw)
@@ -179,14 +176,14 @@ using Oracli
     @testset "validator declaration compile-time checks" begin
         ex_unknown_test = quote
             @CMD_MAIN UnknownTestRef begin
-                @ARG_TEST port vfun=x->x>0
+                @ARG_TEST port vfun = x -> x > 0
             end
         end
         @test_throws ArgumentError macroexpand(@__MODULE__, ex_unknown_test)
 
         ex_unknown_stream = quote
             @CMD_MAIN UnknownStreamRef begin
-                @ARG_STREAM nums x->x>0
+                @ARG_STREAM nums x -> x > 0
             end
         end
         @test_throws ArgumentError macroexpand(@__MODULE__, ex_unknown_stream)
@@ -194,7 +191,7 @@ using Oracli
         ex_bad_test_msg = quote
             @CMD_MAIN BadTestMsg begin
                 @ARG_REQ Int port "-p"
-                @ARG_TEST port vfun=x->x>0 vmsg=:bad
+                @ARG_TEST port vfun = x -> x > 0 vmsg = :bad
             end
         end
         @test_throws ArgumentError macroexpand(@__MODULE__, ex_bad_test_msg)
@@ -202,7 +199,7 @@ using Oracli
         ex_bad_stream_msg = quote
             @CMD_MAIN BadStreamMsg begin
                 @ARG_MULTI Int nums "-n"
-                @ARG_STREAM nums x->x>0 :bad
+                @ARG_STREAM nums x -> x > 0 :bad
             end
         end
         @test_throws ArgumentError macroexpand(@__MODULE__, ex_bad_stream_msg)
@@ -211,53 +208,55 @@ end
 
 @testset "edge coverage: parser utility branches" begin
     @testset "split multiflag rejects non ascii and invalid chars" begin
-        @test_throws OracliRuntime.ArgParseError OracliRuntime.split_multiflag("-é")
-        @test_throws OracliRuntime.ArgParseError OracliRuntime.split_multiflag("-a_")
+        @test_throws Oracli.ArgParseError Oracli.split_multiflag("-é")
+        @test_throws Oracli.ArgParseError Oracli.split_multiflag("-a_")
     end
 
     @testset "split arguments with negative literal in short head" begin
-        v = OracliRuntime.split_arguments(["-a1.5"])
+        v = Oracli.split_arguments(["-a1.5"])
         @test v == ["-a", "1.5"]
     end
 
     @testset "pop_value_last and pop_value behavior" begin
         args1 = ["--name", "a", "--name", "b", "tail"]
-        v, seen = OracliRuntime.pop_value_last!(args1, ["--name"], false)
+        v, seen = Oracli.pop_value_last!(args1, ["--name"], false)
         @test seen == true
         @test v == "b"
         @test args1 == ["tail"]
 
         args2 = ["--name", ""]
-        @test_throws OracliRuntime.ArgParseError OracliRuntime.pop_value!(args2, ["--name"], false)
+        @test_throws Oracli.ArgParseError Oracli.pop_value!(args2, ["--name"], false)
 
         args3 = ["--name", ""]
-        v3 = OracliRuntime.pop_value!(args3, ["--name"], true)
+        v3 = Oracli.pop_value!(args3, ["--name"], true)
         @test v3 == ""
 
         args4 = ["--name", "--other"]
-        @test_throws OracliRuntime.ArgParseError OracliRuntime.pop_value!(args4, ["--name"], true)
+        @test_throws Oracli.ArgParseError Oracli.pop_value!(args4, ["--name"], true)
     end
 
     @testset "parse generic fallback branch" begin
         struct CtorOnlyType
             x::String
         end
-        val = OracliRuntime.parse_value(CtorOnlyType, "abc", "k")
+        val = Oracli.parse_value(CtorOnlyType, "abc", "k")
         @test val == CtorOnlyType("abc")
 
         struct BadType end
-        @test_throws OracliRuntime.ArgParseError OracliRuntime.parse_value(BadType, "abc", "b")
+        @test_throws Oracli.ArgParseError Oracli.parse_value(BadType, "abc", "b")
     end
 
     @testset "convert_default error branch" begin
-        @test_throws OracliRuntime.ArgParseError OracliRuntime.convert_default(Int, "x", "n")
+        @test_throws Oracli.ArgParseError Oracli.convert_default(Int, "x", "n")
     end
 
     @testset "locate_subcommand strict_unknown_option false path" begin
         sub_names = ["run"]
         needv = Set(["-p", "--port"])
         nov = Set(["-v"])
-        s, i = OracliRuntime.locate_subcommand(["--unknown", "run"], sub_names, needv, nov; strict_unknown_option=false)
+        s, i = Oracli.locate_subcommand(
+            ["--unknown", "run"], sub_names, needv, nov; strict_unknown_option=false
+        )
         @test s == "run"
         @test i == 2
     end
@@ -266,7 +265,9 @@ end
         sub_names = ["run"]
         needv = Set(["-p"])
         nov = Set(["-v", "-q"])
-        @test_throws OracliRuntime.ArgParseError OracliRuntime.locate_subcommand(["-vpq", "1", "run"], sub_names, needv, nov)
+        @test_throws Oracli.ArgParseError Oracli.locate_subcommand(
+            ["-vpq", "1", "run"], sub_names, needv, nov
+        )
     end
 end
 
@@ -299,13 +300,13 @@ end
 end
 
 @CMD_MAIN HelpNameCmd begin
-    @ARG_REQ Int port "-p" "--port" help="Port number" help_name="PORT"
-    @POS_REQ String src help="Source file" help_name="SRC"
+    @ARG_REQ Int port "-p" "--port" help = "Port number" help_name = "PORT"
+    @POS_REQ String src help = "Source file" help_name = "SRC"
 end
 
 @testset "edge coverage: runtime behavior" begin
     @testset "allow_empty_option_value switch" begin
-        @test_throws OracliRuntime.ArgParseError parse_cli(EmptyValueCmd, ["--name", ""])
+        @test_throws Oracli.ArgParseError parse_cli(EmptyValueCmd, ["--name", ""])
 
         obj = parse_cli(EmptyValueCmd, ["--name", ""]; allow_empty_option_value=true)
         @test obj.name == ""
@@ -316,7 +317,9 @@ end
         @test obj.verbose == true
         @test obj.src == "file.txt"
 
-        @test_throws OracliRuntime.ArgParseError parse_cli(NoExtraMainCmd, ["file.txt", "--unknown"])
+        @test_throws Oracli.ArgParseError parse_cli(
+            NoExtraMainCmd, ["file.txt", "--unknown"]
+        )
     end
 
     @testset "ALLOW_EXTRA in subcommand" begin
@@ -324,7 +327,9 @@ end
         @test obj1.subcommand == "open"
         @test obj1.subcommand_args.target == "t"
 
-        @test_throws OracliRuntime.ArgParseError parse_cli(AllowExtraSubCmd, ["strict", "t", "--x"])
+        @test_throws Oracli.ArgParseError parse_cli(
+            AllowExtraSubCmd, ["strict", "t", "--x"]
+        )
     end
 
     @testset "help_name appears in help text" begin
@@ -332,7 +337,7 @@ end
             parse_cli(HelpNameCmd, ["--help"])
             @test false
         catch e
-            @test e isa OracliRuntime.ArgHelpRequested
+            @test e isa Oracli.ArgHelpRequested
             @test occursin("SRC", e.message)
         end
     end
@@ -353,7 +358,9 @@ end
 
     @testset "run_cli on_error for unexpected exception then rethrow" begin
         seen = Ref(false)
-        @test_throws ErrorException run_cli(on_error = e -> (seen[] = e isa ErrorException)) do
+        @test_throws ErrorException run_cli(
+            on_error=e -> (seen[] = e isa ErrorException)
+        ) do
             error("bad")
         end
         @test seen[] == true

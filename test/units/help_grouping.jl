@@ -2,16 +2,16 @@
     @CMD_MAIN GroupedCli begin
         @CMD_DESC "CLI with grouped help output"
 
-        @ARG_FLAG verbose "-v" "--verbose" help="Verbose output"
-        @ARG_OPT String config "--config" help="Config file"
-        @POS_REQ String input help="Input path"
-        @POS_OPT String output help="Output path"
+        @ARG_FLAG verbose "-v" "--verbose" help = "Verbose output"
+        @ARG_OPT String config "--config" help = "Config file"
+        @POS_REQ String input help = "Input path"
+        @POS_OPT String output help = "Output path"
 
         @ARG_GROUP "I/O Arguments" input output
         @ARG_GROUP "Runtime Options" verbose config
     end
 
-    def = OracliRuntime.clidef(GroupedCli)
+    def = Oracli.clidef(GroupedCli)
     txt = render_help(def)
 
     @test occursin("Usage:", txt)
@@ -28,19 +28,19 @@ end
     @CMD_MAIN PartiallyGroupedCli begin
         @CMD_DESC "CLI with partial grouping"
 
-        @ARG_FLAG verbose "-v" "--verbose" help="Verbose output"
-        @ARG_FLAG dryrun "--dry-run" help="Dry run"
-        @ARG_OPT String config "--config" help="Config file"
+        @ARG_FLAG verbose "-v" "--verbose" help = "Verbose output"
+        @ARG_FLAG dryrun "--dry-run" help = "Dry run"
+        @ARG_OPT String config "--config" help = "Config file"
 
-        @POS_REQ String input help="Input path"
-        @POS_OPT String output help="Output path"
-        @POS_OPT String backup help="Backup path"
+        @POS_REQ String input help = "Input path"
+        @POS_OPT String output help = "Output path"
+        @POS_OPT String backup help = "Backup path"
 
         @ARG_GROUP "I/O Group" input output
         @ARG_GROUP "Advanced" config
     end
 
-    def = OracliRuntime.clidef(PartiallyGroupedCli)
+    def = Oracli.clidef(PartiallyGroupedCli)
     txt = render_help(def)
 
     @test occursin("I/O Group:", txt)
@@ -90,5 +90,7 @@ end
     end
 
     @test err2.error isa ArgumentError
-    @test occursin("@ARG_GROUP argument verbose is already assigned to group", sprint(showerror, err2))
+    @test occursin(
+        "@ARG_GROUP argument verbose is already assigned to group", sprint(showerror, err2)
+    )
 end

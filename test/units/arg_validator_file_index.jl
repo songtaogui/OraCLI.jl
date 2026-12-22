@@ -26,12 +26,13 @@
             write(io, "idx")
         end
 
-        @test validator_fn(V_file_has_index(replace_ext=[".idx"], strip_all_ext=true, mode=:all))(g)
+        @test validator_fn(
+            V_file_has_index(replace_ext=[".idx"], strip_all_ext=true, mode=:all)
+        )(
+            g
+        )
 
-        groups = [
-            (suffixes=[".fai"], mode=:all),
-            (replace_ext=[".idx"], mode=:none),
-        ]
+        groups = [(suffixes=[".fai"], mode=:all), (replace_ext=[".idx"], mode=:none)]
         @test validator_fn(V_file_has_index_groups(groups, group_mode=:all))(f)
     end
 end

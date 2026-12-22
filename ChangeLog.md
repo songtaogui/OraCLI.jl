@@ -1,3 +1,37 @@
+# Unreleased
+
+## 1.0.0 — unified package and parser hardening
+
+- Merge the implementation into Oracli with Compiler, Runtime, Help, Sources,
+  Validators, Launchers, and a separate Utils source directory.
+- Publish only Oracli; migrate former OracliRuntime consumers to `using Oracli`.
+  Remove OracliRuntime, Reexport, and unused MacroTools dependencies from Oracli.
+- Cache parse plans, scan argv without repeated deletion, and merge sources by field.
+- Preserve attached option-value boundaries and standalone delimiter semantics.
+- Isolate explicit environments; support nested subcommand configuration tables and
+  consistently propagate the empty-option-value policy.
+- Generate private argument bindings, order fallback dependencies, and validate only
+  after all fallback values have resolved.
+- Unify CliDef/clidef lookup across application-package precompilation and restarts.
+- Check original path components in V_path_nottraversal before normalization.
+- Consolidate runtime/validator documentation, add migration and architecture guides,
+  a complete validator catalogue, a precompiled application example, and benchmarks.
+- Add boundary and cross-process regression tests, BlueStyle tooling, and CI coverage.
+
+## Earlier development
+
+- Add launcher-only `@ARG_JULIA` declarations and `generate_app` packaging support.
+- Handle exact root help and eligible empty auto-help before configuration, per-call metadata, and validation.
+- Resolve help templates only when rendering a request.
+- Add `run_app` with a post-parse loader and latest-world business dispatch.
+- Add optional `generate_static_help` source generation for Julia string constants.
+- Compile C launchers during generation with configurable compiler commands and robust argv forwarding.
+- Preserve terminal display contexts during dynamic help rendering and freeze static widths deterministically.
+- Generate consistent plain/styled static help assets with terminal-aware color selection.
+- Run optional trusted precompile workloads during app generation and stage build outputs.
+- Add executable launcher regression tests for native/C paths, Julia threads, color selection, and exit codes.
+- Publish an English user manual and API index using Documenter and DocumenterVitepress.
+
 # V0.2.2
 - support `\n` and `"""..."""` in `help=` kwarg of macros, and `@CMD_DESC, @CMD_EPILOG, @CMD_USAGE`.
 - auto generate `-h, --help` and `-V, --version` if available.
@@ -47,4 +81,3 @@ add `@CMD_AUTOHELP` for `@CMD_MAIN` and `@CMD_SUB` to turn on auto help msg if n
 No longer use `_` as the prefix of inner functions.
 
 ## 2. Rename module: Oracli.jl
-
