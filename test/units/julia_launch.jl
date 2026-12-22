@@ -213,7 +213,11 @@ end
                     elseif !Sys.iswindows() && Sys.which("script") !== nothing
                         shell_command =
                             join(Oracli._shell_quote.(command.exec), " ") * " --help"
-                        tty_command = `script -q -e -c $shell_command /dev/null`
+                        tty_command = if Sys.isapple()
+                            `script -q /dev/null $command --help`
+                        else
+                            `script -q -e -c $shell_command /dev/null`
+                        end
                         styled_tty = read(
                             addenv(tty_command, "TERM" => "xterm", "NO_COLOR" => ""), String
                         )

@@ -373,6 +373,18 @@ function _compile_launcher(
         compiler === nothing ? get(ENV, "CC", Sys.iswindows() ? "gcc" : "cc") : compiler
     command = selected isa Cmd ? selected : Cmd([String(selected)])
     isempty(command.exec) && throw(ArgumentError("compiler command must not be empty"))
+    output_path = binary
+    if Sys.iswindows()
+        command = deepcopy(command)
+        executable = command.exec[1]
+        if !isabspath(executable) &&
+            (occursin('/', executable) || occursin('\\', executable))
+            command.exec[1] = abspath(command.dir, executable)
+        end
+        command = Cmd(command; dir=dirname(source))
+        source = basename(source)
+        binary = relpath(output_path, command.dir)
+    end
     driver = lowercase(basename(command.exec[1]))
     if driver in ("cl", "cl.exe", "clang-cl", "clang-cl.exe")
         run(
@@ -382,8 +394,8 @@ function _compile_launcher(
         libraries = Sys.iswindows() ? ["-lshell32"] : String[]
         run(`$command -std=c99 -O2 -Wall -Wextra $source -o $binary $libraries`)
     end
-    return isfile(binary) ||
-           throw(ErrorException("compiler did not produce the launcher: $binary"))
+    return isfile(output_path) ||
+           throw(ErrorException("compiler did not produce the launcher: $output_path"))
 end
 
 """
@@ -403,6 +415,10 @@ absolute paths. This is a local installation, not a relocatable Julia bundle.
 path or `Cmd` with driver arguments; otherwise `CC` or `cc` (`gcc` on Windows) is
 used. GCC/Clang and MSVC-compatible driver conventions are supported. Compilation
 errors propagate; there is no silent source-only fallback.
+On Windows, the compiler runs in the staging directory with relative source/output
+paths to support Unicode output directories with MinGW. Relative compiler paths are
+resolved before changing the subprocess directory; use absolute paths for custom
+driver arguments such as include or library directories.
 
 Static help uses `help` for all assets, freezes automatic widths at 80 columns,
 and renders both root and subcommand help pages. Standalone `-h`/`--help` after

@@ -17,6 +17,8 @@
 - Consolidate runtime/validator documentation, add migration and architecture guides,
   a complete validator catalogue, a precompiled application example, and benchmarks.
 - Add boundary and cross-process regression tests, BlueStyle tooling, and CI coverage.
+- Compile Windows launchers with relative staging paths for Unicode directories;
+  use platform-specific pseudo-terminal commands in launcher integration tests.
 
 ## Earlier development
 
