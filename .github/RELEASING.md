@@ -5,6 +5,8 @@ Only songtaogui/Oracli.jl is published. Do not publish a runtime companion packa
 ## GitHub configuration
 
 - Enable Actions. CI tests Julia 1.11 and current stable on Linux, macOS, and Windows.
+  macOS uses the official `macos-15-intel` runner for predictable x64 coverage;
+  Apple Silicon is not part of this matrix and requires separate validation.
 - Configure Pages to deploy from the `gh-pages` branch, root directory, after the
   first successful documentation deployment. The development manual is at
   `https://songtaogui.github.io/Oracli.jl/dev/`; `stable/` appears after a version tag.
