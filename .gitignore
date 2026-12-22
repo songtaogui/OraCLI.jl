@@ -10,3 +10,4 @@ Manifest.toml
 test/Manifest.toml
 lcov.info
 coverage/
+test-results.log

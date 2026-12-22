@@ -30,10 +30,19 @@ jobs:
           version: ${{ matrix.julia }}
       - uses: julia-actions/cache@v2
       - uses: julia-actions/julia-buildpkg@v1
-      - uses: julia-actions/julia-runtest@v1
-        with:
-          coverage: 'true'
-          annotate: 'true'
+      - name: Run tests with coverage
+        shell: bash
+        run: julia --color=no --project -e 'using Pkg; Pkg.test(; coverage=true, julia_args=["--check-bounds=yes"])' 2>&1 | tee test-results.log
+      - name: Report test failure details
+        if: failure()
+        shell: julia --color=no {0}
+        run: |
+          if isfile("test-results.log")
+              lines = readlines("test-results.log")
+              details = join(last(lines, min(120, length(lines))), "\n")
+              details = replace(details, "%" => "%25", "\r" => "%0D", "\n" => "%0A")
+              println("::error title=Julia test failure::", details)
+          end
       - uses: julia-actions/julia-processcoverage@v1
         with:
           directories: src
