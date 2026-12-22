@@ -1,4 +1,28 @@
-# Oracli.jl
+```@raw html
+---
+layout: home
+
+hero:
+  name: "Oracli.jl"
+  text: "Define once. Build your CLI."
+  tagline: "A declarative, strongly typed CLI framework for Julia."
+  image:
+    src: /logo.svg
+    alt: Oracli.jl
+  actions:
+    - theme: brand
+      text: Get Started
+      link: /man/getstarted.md
+    - theme: alt
+      text: API Reference
+      link: /lib/public.md
+    - theme: alt
+      text: View on GitHub
+      link: https://github.com/songtaogui/Oracli.jl
+---
+```
+
+## Overview
 
 Oracli turns a declarative Julia command schema into a typed command-line parser.
 Use it to build research tools, data-processing programs, and application front
