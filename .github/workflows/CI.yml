@@ -40,9 +40,13 @@ jobs:
         run: |
           if isfile("test-results.log")
               lines = readlines("test-results.log")
-              details = join(last(lines, min(120, length(lines))), "\n")
-              details = replace(details, "%" => "%25", "\r" => "%0D", "\n" => "%0A")
-              println("::error title=Julia test failure::", details)
+              failures = findall(line -> occursin(r"Test Failed|Error During Test|^ERROR:", line), lines)
+              isempty(failures) && push!(failures, max(1, length(lines) - 25))
+              for start in first(failures, min(5, length(failures)))
+                  details = join(lines[start:min(start + 30, length(lines))], "\n")
+                  details = replace(details, "%" => "%25", "\r" => "%0D", "\n" => "%0A")
+                  println("::error title=Julia test failure::", details)
+              end
           end
       - uses: julia-actions/julia-processcoverage@v1
         with:
