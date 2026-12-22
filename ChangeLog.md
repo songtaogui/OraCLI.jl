@@ -21,6 +21,8 @@
   use platform-specific pseudo-terminal commands in launcher integration tests.
 - Test canonical paths and permission wrappers against their documented contracts
   across platforms; document advisory permission-query limitations on Windows.
+- Preserve empty argument arrays under macOS Bash 3.2 with `set -u`, including
+  bare application invocation and explicit empty-string argument forwarding.
 
 ## Earlier development
 

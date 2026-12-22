@@ -294,6 +294,7 @@ end
                     )
                     no_auto = launcher_command(directory, "no-auto", language)
                     @test !occursin("Options:", read(no_auto, String))
+                    @test last(fixture_result(`$no_auto "" sentinel`)) == ["", "sentinel"]
                     generate_app(
                         LaunchSubcommand;
                         name="sub",

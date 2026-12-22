@@ -291,9 +291,9 @@ function _launcher_shell(
         _shell_quote(julia) *
         " " *
         _shell_quote("--project=" * project) *
-        " \"\${julia_args[@]}\" " *
+        " \${julia_args[@]+\"\${julia_args[@]}\"} " *
         _shell_quote(real_entry) *
-        " \"\${rest[@]}\"",
+        " \${rest[@]+\"\${rest[@]}\"}",
         "",
     )
     return join(lines, "\n")
