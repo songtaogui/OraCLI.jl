@@ -44,7 +44,7 @@ end
             e
         end
 
-        @test err isa Oracli.ArgParseError
+        @test err isa OraCLI.ArgParseError
         @test occursin("one of json or yaml must be provided", err.message)
     end
 
@@ -87,7 +87,7 @@ end
             e
         end
 
-        @test err isa Oracli.ArgParseError
+        @test err isa OraCLI.ArgParseError
         @test occursin("upload requires force or dryrun", err.message)
     end
 
@@ -120,7 +120,7 @@ end
             e
         end
 
-        @test err isa Oracli.ArgParseError
+        @test err isa OraCLI.ArgParseError
         @test occursin("download cannot be combined with upload", err.message)
     end
 
@@ -144,7 +144,7 @@ end
             e
         end
 
-        @test err isa Oracli.ArgParseError
+        @test err isa OraCLI.ArgParseError
         @test occursin("exactly one of alpha or beta must be provided", err.message)
     end
 
@@ -159,7 +159,7 @@ end
             e
         end
 
-        @test err isa Oracli.ArgParseError
+        @test err isa OraCLI.ArgParseError
         @test occursin("exactly one of alpha or beta must be provided", err.message)
     end
 
@@ -189,7 +189,7 @@ end
             e
         end
 
-        @test err1 isa Oracli.ArgParseError
+        @test err1 isa OraCLI.ArgParseError
         @test occursin("cert and key must be provided together", err1.message)
 
         err2 = try
@@ -202,7 +202,7 @@ end
             e
         end
 
-        @test err2 isa Oracli.ArgParseError
+        @test err2 isa OraCLI.ArgParseError
         @test occursin("cert and key must be provided together", err2.message)
     end
 
@@ -211,7 +211,7 @@ end
             parse_cli(ConstraintCmdForTest, ["--help"])
             @test false
         catch e
-            @test e isa Oracli.ArgHelpRequested
+            @test e isa OraCLI.ArgHelpRequested
             @test occursin("Constraints:", e.message)
             @test occursin("json", e.message)
             @test occursin("yaml", e.message)
@@ -235,7 +235,7 @@ end
             )
             @test false
         catch e
-            @test e isa Oracli.ArgHelpRequested
+            @test e isa OraCLI.ArgHelpRequested
             @test !occursin("Constraints:", e.message)
         end
     end

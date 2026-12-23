@@ -1,23 +1,23 @@
 using Documenter
 using DocumenterVitepress
-using Oracli
+using OraCLI
 
 documentation_format = if get(ENV, "DOCS_FORMAT", "vitepress") == "html"
     Documenter.HTML(;
         prettyurls=false,
         edit_link="master",
-        repolink="https://github.com/songtaogui/Oracli.jl",
+        repolink="https://github.com/songtaogui/OraCLI.jl",
     )
 else
     DocumenterVitepress.MarkdownVitepress(;
-        repo="github.com/songtaogui/Oracli.jl", devbranch="master", devurl="dev"
+        repo="github.com/songtaogui/OraCLI.jl", devbranch="master", devurl="dev"
     )
 end
 
 makedocs(;
     root=@__DIR__,
-    sitename="Oracli.jl",
-    modules=[Oracli],
+    sitename="OraCLI.jl",
+    modules=[OraCLI],
     build=get(ENV, "DOCS_BUILD_DIR", "build"),
     format=documentation_format,
     pages=[
@@ -54,7 +54,7 @@ makedocs(;
 if get(ENV, "DOCS_DEPLOY", "false") == "true"
     DocumenterVitepress.deploydocs(;
         root=@__DIR__,
-        repo="github.com/songtaogui/Oracli.jl",
+        repo="github.com/songtaogui/OraCLI.jl",
         target=joinpath(@__DIR__, "build"),
         branch="gh-pages",
         devbranch="master",

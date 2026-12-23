@@ -1,6 +1,6 @@
 # Validator Catalogue
 
-All constructors below are exported by `Oracli` and return a `ValidatorSpec`, except
+All constructors below are exported by `OraCLI` and return a `ValidatorSpec`, except
 the index-path helper, which returns candidate paths. Use `validator_fn(spec)(value)`
 to evaluate a descriptor. See [Building Validators](validators.md) for composition,
 custom predicates, message precedence, and the contribution checklist. The [API Index](../lib/public.md)

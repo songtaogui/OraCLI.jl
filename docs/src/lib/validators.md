@@ -1,7 +1,7 @@
 # Validator Reference
 
 ```@autodocs
-Modules = [Oracli]
+Modules = [OraCLI]
 Private = false
 Order = [:type, :function, :constant]
 Pages = ["Validators/type.jl", "Validators/flow.jl", "Validators/num.jl",

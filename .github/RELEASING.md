@@ -1,6 +1,6 @@
 # Repository setup and releases
 
-Only songtaogui/Oracli.jl is published. Do not publish a runtime companion package.
+Only songtaogui/OraCLI.jl is published. Do not publish a runtime companion package.
 
 ## GitHub configuration
 
@@ -9,7 +9,7 @@ Only songtaogui/Oracli.jl is published. Do not publish a runtime companion packa
   Apple Silicon is not part of this matrix and requires separate validation.
 - Configure Pages to deploy from the `gh-pages` branch, root directory, after the
   first successful documentation deployment. The development manual is at
-  `https://songtaogui.github.io/Oracli.jl/dev/`; `stable/` appears after a version tag.
+  `https://songtaogui.github.io/OraCLI.jl/dev/`; `stable/` appears after a version tag.
 - Add a write-enabled repository deploy key and put its private key in the Actions
   secret `DOCUMENTER_KEY`. Documenter and TagBot share this key. Never commit it.
   SSH-based pushes also allow documentation builds to run on TagBot-created tags;
@@ -33,7 +33,7 @@ executes contributor code with privileged secrets.
    substitute for registration.
 4. For an unregistered GitHub-only release, create an annotated `v1.0.0` tag on the
    tested commit and push it, then create the GitHub release. Never move an existing
-   published version tag. This does not make `Pkg.add("Oracli")` work via General.
+   published version tag. This does not make `Pkg.add("OraCLI")` work via General.
 5. Check tag-triggered documentation and the stable manual link after publication.
 
 The initial coverage thresholds are informational, not a claim of 100% coverage.

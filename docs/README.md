@@ -2,9 +2,9 @@
 
 The unified manual lives in `src/`. It includes the DSL, runtime, validator authoring
 and catalogue, launchers, and migration guidance. Documentation dependencies are not
-required to use Oracli itself.
+required to use OraCLI itself.
 
-From the Oracli repository root:
+From the OraCLI repository root:
 
 ```sh
 julia --project=docs -e 'using Pkg; Pkg.develop(path="."); Pkg.instantiate()'

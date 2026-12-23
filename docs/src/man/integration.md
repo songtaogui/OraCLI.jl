@@ -34,9 +34,9 @@ an empty placeholder, and not every displayed value is valid for every workflow.
 Julia launch defaults are packaging metadata, not business TOML entries.
 See [Sources and Relations](sources.md) for supported merge behavior.
 
-## Use Oracli with Julia Pkg Apps
+## Use OraCLI with Julia Pkg Apps
 
-Oracli parsing does not depend on an app installer. An application managed by
+OraCLI parsing does not depend on an app installer. An application managed by
 Pkg Apps can call the same `run_app` entry point; it does not need to call
 `generate_app` or generate another launcher.
 
@@ -45,7 +45,7 @@ use this pattern:
 
 ```julia
 module MyPkgApp
-using Oracli
+using OraCLI
 
 @CMD_MAIN Options begin
     @CMD_AUTOHELP
@@ -62,12 +62,12 @@ end
 Declare the app entry in the application's `Project.toml` according to the
 [Pkg Apps manual](https://pkgdocs.julialang.org/dev/apps/), for example an
 `[apps.mytool]` entry for a package entry module. Installation, Julia-option
-separation, and the wrapper's invocation grammar belong to Pkg, not Oracli.
+separation, and the wrapper's invocation grammar belong to Pkg, not OraCLI.
 Pkg's app interface is experimental; consult the documentation matching your
 Julia/Pkg version before publishing an app.
 
-`@ARG_JULIA` alias handling belongs to **Oracli-generated launchers**. A Pkg Apps
-wrapper does not read Oracli's schema and cannot automatically translate
+`@ARG_JULIA` alias handling belongs to **OraCLI-generated launchers**. A Pkg Apps
+wrapper does not read OraCLI's schema and cannot automatically translate
 `--jobs` into `--threads`. Use the Pkg wrapper's own Julia argument mechanism
 when choosing that distribution method. Likewise, putting a static string in
 `run_app` skips rendering but does not bypass the Pkg wrapper's Julia startup.
@@ -77,5 +77,5 @@ when choosing that distribution method. Likewise, putting a static string in
 Use Pkg Apps when its package/app lifecycle is the desired user experience. Use
 `generate_app` when you want an explicitly controlled local launcher, custom
 Julia argument aliases, and static root help outside Julia. Avoid overwriting
-Pkg-managed wrappers with Oracli-generated files: they have different ownership
+Pkg-managed wrappers with OraCLI-generated files: they have different ownership
 and update mechanisms.

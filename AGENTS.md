@@ -6,7 +6,7 @@ AI_GUIDE.md describes the CLI DSL; it is not a replacement for these instruction
 
 ## Architecture and compatibility
 
-- Oracli is one package. Do not reintroduce an OracliRuntime dependency.
+- OraCLI is one package. Do not reintroduce an OracliRuntime dependency.
 - Keep Compiler, Runtime, Help, Sources, Validators, Launchers, and Utils separate.
 - Preserve public APIs and document intentional semantic changes in ChangeLog.md.
 - Keep invocation state local; treat command metadata and parse plans as read-only.

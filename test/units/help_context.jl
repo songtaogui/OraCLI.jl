@@ -1,6 +1,6 @@
 module HelpContextTests
 
-using Oracli
+using OraCLI
 using Test
 
 @CMD_MAIN WidthDemo begin
@@ -56,9 +56,9 @@ end
         styled = read(joinpath(directory, "width-help-color.txt"), String)
         plain = read(joinpath(directory, "width-help.txt"), String)
         @test literal == styled
-        @test Oracli._plain_help(styled) == plain
+        @test OraCLI._plain_help(styled) == plain
         @test occursin("Custom options:", plain)
-        @test styled == Oracli._static_help_text(WidthDemo, custom, "width")
+        @test styled == OraCLI._static_help_text(WidthDemo, custom, "width")
     end
 end
 end

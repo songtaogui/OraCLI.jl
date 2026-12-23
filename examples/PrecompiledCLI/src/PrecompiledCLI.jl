@@ -1,6 +1,6 @@
 module PrecompiledCLI
 
-using Oracli
+using OraCLI
 using PrecompileTools: @compile_workload, @setup_workload
 
 @CMD_MAIN Options begin

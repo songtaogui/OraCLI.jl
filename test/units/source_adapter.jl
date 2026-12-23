@@ -1,5 +1,5 @@
 @CMD_MAIN SourceAdapterOptions begin
-    @ARG_OPT String text "--text" env = "ORACLI_ADAPTER_TEXT"
+    @ARG_OPT String text "--text" env = "OraCLI_ADAPTER_TEXT"
     @ARG_FLAG verbose "--verbose"
     @ARG_COUNT count "-v"
     @ARG_MULTI String tag "--tag"
@@ -26,7 +26,7 @@ end
     @test options.files == ["--version"]
     @test merge_cli_sources(String[], definitions; env=Dict()) == String[]
     @test merge_cli_sources(
-        String[], definitions; env=Dict("ORACLI_ADAPTER_TEXT" => "from-env")
+        String[], definitions; env=Dict("OraCLI_ADAPTER_TEXT" => "from-env")
     ) == ["--text=from-env"]
     @test merge_cli_sources(
         String[], definitions; config=Dict(:text => "", :verbose => false), env=Dict()
@@ -52,6 +52,6 @@ end
         @test_throws ArgParseError load_config_file(joinpath(directory, "settings.json"))
         invalid = joinpath(directory, "invalid.toml")
         write(invalid, "invalid = [")
-        @test_throws Oracli.TOML.ParserError load_config_file(invalid)
+        @test_throws OraCLI.TOML.ParserError load_config_file(invalid)
     end
 end

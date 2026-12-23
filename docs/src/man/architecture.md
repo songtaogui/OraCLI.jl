@@ -2,12 +2,12 @@
 
 ## One package, seven source layers
 
-Oracli owns the complete implementation. These are source directories within the
-`Oracli` module, not seven independently versioned packages or public submodules:
+OraCLI owns the complete implementation. These are source directories within the
+`OraCLI` module, not seven independently versioned packages or public submodules:
 
 ```text
 src/
-├── Oracli.jl
+├── OraCLI.jl
 ├── Compiler/
 ├── Runtime/
 ├── Help/
@@ -27,7 +27,7 @@ src/
 | Launchers | C/Bash/PowerShell generation and build orchestration | Build-time tooling, not the business parser |
 | Utils | Shared scalar parsing, help text helpers, completion | Small reusable helpers, not a second runtime |
 
-`Oracli.jl` defines exports and explicit include order. Public names remain at the
+`OraCLI.jl` defines exports and explicit include order. Public names remain at the
 package root. Internal files may be reorganized without changing the public API.
 
 ## Parsing pipeline
@@ -53,12 +53,13 @@ also remains as a canonical-argv adapter, not the internal source-resolution mec
 
 ## Moving from two packages
 
-- New applications depend on `Oracli` only. Remove direct OracliRuntime dependencies
-  and replace `using OracliRuntime` with `using Oracli`.
-- Existing `using Oracli` code keeps its public imports. The former OracliRuntime
-  repository is no longer published; migrate dependencies and imports to Oracli.
+- New applications depend on `OraCLI` only. Remove direct OracliRuntime dependencies
+  and replace `using OracliRuntime` with `using OraCLI`.
+- Existing `using Oracli` code must switch to `using OraCLI` after the package
+  rename; the package UUID is unchanged. The former OracliRuntime repository is
+  no longer published; migrate dependencies and imports to OraCLI.
 - Runtime implementation paths and private OracliRuntime helpers are not compatibility
-  APIs. Update internal tests/tools to inspect Oracli instead.
+  APIs. Update internal tests/tools to inspect OraCLI instead.
 - `clidef(T)`, `CliDef(T)`, and `CliDef(instance)` share the method-based lookup and
   work after an application package is precompiled and loaded in a new process.
 - Generated types no longer populate `CLIDEFREGISTRY`. It remains a legacy fallback

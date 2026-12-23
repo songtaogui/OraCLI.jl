@@ -1,14 +1,14 @@
 # Validation
 
-Oracli exposes a reusable validation library independently of the command
+OraCLI exposes a reusable validation library independently of the command
 DSL. Its central type is **`ValidatorSpec`**, not a type named `Validation`.
-The same validator can be used by an Oracli declaration or by ordinary Julia
+The same validator can be used by an OraCLI declaration or by ordinary Julia
 code through `validator_fn`.
 
 ## Attach a validator
 
 ```@example validation
-using Oracli
+using OraCLI
 @CMD_MAIN ValidationOptions begin
     @ARG_OPT Int port "--port" default=8080
     @ARG_MULTI String tag "--tag"

@@ -6,13 +6,13 @@ Install the unified package (Julia 1.11 or later):
 
 ```julia
 using Pkg
-Pkg.add(url="https://github.com/songtaogui/Oracli.jl")
+Pkg.add(url="https://github.com/songtaogui/OraCLI.jl")
 ```
 
-For a local checkout, develop only Oracli:
+For a local checkout, develop only OraCLI:
 
 ```julia
-Pkg.develop(path="/path/to/Oracli")
+Pkg.develop(path="/path/to/OraCLI")
 ```
 
 ## Define a command
@@ -20,7 +20,7 @@ Pkg.develop(path="/path/to/Oracli")
 The following example is complete and can be run in a Julia session:
 
 ```@example getting_started
-using Oracli
+using OraCLI
 
 @CMD_MAIN CopyOptions begin
     @CMD_USAGE "copytool [OPTIONS] INPUT"
@@ -75,7 +75,7 @@ handle(options) = MyProcessingBackend.process(options.input)
 main(args) = run_app(handle, CopyOptions, args; loader=load_backend)
 ```
 
-`MyProcessingBackend` is your own dependency, not an Oracli package. The loader
+`MyProcessingBackend` is your own dependency, not an OraCLI package. The loader
 does not run on help or argument errors. With a loader, `run_app` invokes the
 handler through `Base.invokelatest` so newly loaded methods are visible.
 

@@ -188,7 +188,7 @@ const CLIDEFREGISTRY = IdDict{DataType,CliDef}()
     clidef(CommandType)
     clidef(command)
 
-Return a command's [`CliDef`](@ref). Oracli-generated types supply a specialized
+Return a command's [`CliDef`](@ref). OraCLI-generated types supply a specialized
 method; the fallback registry lookup raises `ArgumentError` if no definition exists.
 """
 function clidef(::Type{T}) where {T}

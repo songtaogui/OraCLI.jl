@@ -97,7 +97,7 @@ end
             e
         end
 
-        @test err isa Oracli.ArgParseError
+        @test err isa OraCLI.ArgParseError
         @test occursin("verbose and quiet cannot be used together", err.message)
     end
 
@@ -108,7 +108,7 @@ end
         catch e
             e
         end
-        @test err1 isa Oracli.ArgParseError
+        @test err1 isa OraCLI.ArgParseError
         @test occursin("port must be > 0", err1.message)
 
         err2 = try
@@ -117,13 +117,13 @@ end
         catch e
             e
         end
-        @test err2 isa Oracli.ArgParseError
+        @test err2 isa OraCLI.ArgParseError
         @test occursin("all nums must be > 0", err2.message)
     end
 
     @testset "required and duplicate option failures" begin
-        @test_throws Oracli.ArgParseError parse_cli(BasicCmdForTest, ["src"])
-        @test_throws Oracli.ArgParseError parse_cli(
+        @test_throws OraCLI.ArgParseError parse_cli(BasicCmdForTest, ["src"])
+        @test_throws OraCLI.ArgParseError parse_cli(
             BasicCmdForTest, ["-p", "1", "-p", "2", "src"]
         )
     end
@@ -138,7 +138,7 @@ end
             parse_cli(BasicCmdForTest, ["--help"])
             @test false
         catch e
-            @test e isa Oracli.ArgHelpRequested
+            @test e isa OraCLI.ArgHelpRequested
             @test occursin("Options:", e.message)
             @test occursin("Positional Arguments:", e.message)
         end
@@ -149,7 +149,7 @@ end
             parse_cli(AutoHelpMainCmdForTest, String[])
             @test false
         catch e
-            @test e isa Oracli.ArgHelpRequested
+            @test e isa OraCLI.ArgHelpRequested
             @test occursin("Options:", e.message)
         end
     end
@@ -159,7 +159,7 @@ end
             parse_cli(AutoHelpSubCmdForTest, ["run"])
             @test false
         catch e
-            @test e isa Oracli.ArgHelpRequested
+            @test e isa OraCLI.ArgHelpRequested
             @test occursin("Run subcommand.", e.message)
         end
     end

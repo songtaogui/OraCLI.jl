@@ -8,7 +8,7 @@ converted to `T` when selected during parsing. Use deterministic, inexpensive de
 also be used to generate release help or configuration files.
 
 ```@example sources
-using Oracli
+using OraCLI
 @CMD_MAIN SourceOptions begin
     @ARG_OPT Int port "--port" env="MYTOOL_PORT" default=8080
     @ARG_OPT String primary "--primary"
@@ -99,7 +99,7 @@ their values:
 | `@ARGREL_ALLORNONE names...` | Either every member or no member is supplied |
 
 ```@example relations
-using Oracli
+using OraCLI
 @CMD_MAIN UploadOptions begin
     @ARG_FLAG upload "--upload"
     @ARG_FLAG force "--force"

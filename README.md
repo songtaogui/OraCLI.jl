@@ -1,19 +1,19 @@
 <p align="center">
-  <img src="assets/logo.svg" alt="Oracli.jl logo" width="620">
+  <img src="assets/logo.svg" alt="OraCLI.jl logo" width="620">
 </p>
 
-# Oracli.jl
+# OraCLI.jl
 
-[![Docs dev][docs-img]](https://songtaogui.github.io/Oracli.jl/dev/) [![Documentation][documentation-img]](https://github.com/songtaogui/Oracli.jl/actions/workflows/Documentation.yml)
+[![Docs dev][docs-img]](https://songtaogui.github.io/OraCLI.jl/dev/) [![Documentation][documentation-img]](https://github.com/songtaogui/OraCLI.jl/actions/workflows/Documentation.yml)
 
-[![CI][ci-img]](https://github.com/songtaogui/Oracli.jl/actions/workflows/CI.yml) [![Coverage][coverage-img]](https://codecov.io/gh/songtaogui/Oracli.jl)
+[![CI][ci-img]](https://github.com/songtaogui/OraCLI.jl/actions/workflows/CI.yml) [![Coverage][coverage-img]](https://codecov.io/gh/songtaogui/OraCLI.jl)
 
 [![Version][version-img]](Project.toml) [![License MIT][license-img]](License) [![Lifecycle Stable][lifecycle-img]](https://www.tidyverse.org/lifecycle/)
 
 [docs-img]: https://img.shields.io/badge/docs-dev-informational?style=for-the-badge&logo=Read%20The%20Docs&logoColor=white&labelColor=black
-[documentation-img]: https://img.shields.io/github/actions/workflow/status/songtaogui/Oracli.jl/Documentation.yml?branch=master&style=for-the-badge&label=documentation&logo=Read%20The%20Docs&logoColor=white&labelColor=black
-[ci-img]: https://img.shields.io/github/actions/workflow/status/songtaogui/Oracli.jl/CI.yml?branch=master&style=for-the-badge&label=CI&logo=Julia&logoColor=white&labelColor=darkgreen&color=C7E9C0
-[coverage-img]: https://img.shields.io/codecov/c/github/songtaogui/Oracli.jl/master?style=for-the-badge&logo=Codecov&logoColor=C7E9C0&labelColor=darkgreen&color=C7E9C0
+[documentation-img]: https://img.shields.io/github/actions/workflow/status/songtaogui/OraCLI.jl/Documentation.yml?branch=master&style=for-the-badge&label=documentation&logo=Read%20The%20Docs&logoColor=white&labelColor=black
+[ci-img]: https://img.shields.io/github/actions/workflow/status/songtaogui/OraCLI.jl/CI.yml?branch=master&style=for-the-badge&label=CI&logo=Julia&logoColor=white&labelColor=darkgreen&color=C7E9C0
+[coverage-img]: https://img.shields.io/codecov/c/github/songtaogui/OraCLI.jl/master?style=for-the-badge&logo=Codecov&logoColor=C7E9C0&labelColor=darkgreen&color=C7E9C0
 [version-img]: https://img.shields.io/badge/version-1.0.0-blue?style=for-the-badge&logo=Julia&logoColor=white&labelColor=black
 [license-img]: https://img.shields.io/badge/license-MIT-purple?style=for-the-badge&logo=coursera&labelColor=purple&color=EFEDF5
 [lifecycle-img]: https://img.shields.io/badge/lifecycle-stable-EFEDF5?style=for-the-badge&logo=stagetimer&logoColor=white&labelColor=6A51A3
@@ -22,10 +22,10 @@ A macro-based, strongly typed CLI framework for Julia. Define arguments once,
 then reuse their schema for parsing, validation, help, completion, configuration
 templates, and application launchers.
 
-Oracli is a single package containing the declaration compiler, runtime, help system,
+OraCLI is a single package containing the declaration compiler, runtime, help system,
 source handling, validators, launchers, and utilities. The former OracliRuntime
 implementation is included here; its separate repository is no longer published.
-Migrate existing applications to `using Oracli`. The design is inspired by
+Migrate existing applications to `using OraCLI`. The design is inspired by
 [ArgMacros.jl](https://github.com/zachmatson/ArgMacros.jl).
 
 ## Documentation
@@ -48,11 +48,11 @@ See [documentation build instructions](docs/README.md).
 
 ## Contributions and AI assistance
 
-Oracli is authored and maintained by Songtao Gui. ChatGPT and Codex assisted with
+OraCLI is authored and maintained by Songtao Gui. ChatGPT and Codex assisted with
 design discussions, review, implementation, tests, documentation, and automation.
 Human maintainers remain responsible for review and releases. See [AI_USAGE.md](AI_USAGE.md)
 for scope and limitations, and [AGENTS.md](AGENTS.md) for repository agent instructions.
-Oracli is distributed under the [MIT license](License).
+OraCLI is distributed under the [MIT license](License).
 
 ## Features
 
@@ -73,16 +73,16 @@ Requires Julia 1.11 or later:
 
 ```julia
 using Pkg
-Pkg.add(url="https://github.com/songtaogui/Oracli.jl")
+Pkg.add(url="https://github.com/songtaogui/OraCLI.jl")
 
 # Or if registered:
-Pkg.add("Oracli.jl")
+Pkg.add("OraCLI")
 ```
 
 ## Define and parse a command
 
 ```julia
-using Oracli
+using OraCLI
 
 @CMD_MAIN ToolOptions begin
     @CMD_USAGE "mytool [OPTIONS] INPUT"

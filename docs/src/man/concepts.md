@@ -6,7 +6,7 @@
 `struct`, a constructor accepting argument tokens, and a `clidef` method. The
 generated constructor delegates scanning and source resolution to a constant parse
 plan, then performs typed conversion, dependency-ordered fallback, and validation.
-All shared runtime operations live inside Oracli; no separate runtime package is loaded.
+All shared runtime operations live inside OraCLI; no separate runtime package is loaded.
 
 There are three useful layers:
 

@@ -68,22 +68,22 @@ end
         @test obj.filepath == path
         @test obj.nums == [1, 100]
 
-        @test_throws Oracli.ArgParseError parse_cli(
+        @test_throws OraCLI.ArgParseError parse_cli(
             ValidatorCmdForTest,
             ["--level", "0", "--mode", "fast", "--tag", "item-7", "--filepath", path],
         )
 
-        @test_throws Oracli.ArgParseError parse_cli(
+        @test_throws OraCLI.ArgParseError parse_cli(
             ValidatorCmdForTest,
             ["--level", "5", "--mode", "turbo", "--tag", "item-7", "--filepath", path],
         )
 
-        @test_throws Oracli.ArgParseError parse_cli(
+        @test_throws OraCLI.ArgParseError parse_cli(
             ValidatorCmdForTest,
             ["--level", "5", "--mode", "fast", "--tag", "bad-tag", "--filepath", path],
         )
 
-        @test_throws Oracli.ArgParseError parse_cli(
+        @test_throws OraCLI.ArgParseError parse_cli(
             ValidatorCmdForTest,
             [
                 "--level",
@@ -97,7 +97,7 @@ end
             ],
         )
 
-        @test_throws Oracli.ArgParseError parse_cli(
+        @test_throws OraCLI.ArgParseError parse_cli(
             ValidatorCmdForTest,
             [
                 "--level",
@@ -121,15 +121,15 @@ end
     @test obj.mode == "fast"
     @test obj.tag == "item-1"
 
-    @test_throws Oracli.ArgParseError parse_cli(
+    @test_throws OraCLI.ArgParseError parse_cli(
         ValidatorCmdForArgTestMulti, ["--level", "0", "--mode", "fast", "--tag", "item-1"]
     )
 
-    @test_throws Oracli.ArgParseError parse_cli(
+    @test_throws OraCLI.ArgParseError parse_cli(
         ValidatorCmdForArgTestMulti, ["--level", "3", "--mode", "   ", "--tag", "item-1"]
     )
 
-    @test_throws Oracli.ArgParseError parse_cli(
+    @test_throws OraCLI.ArgParseError parse_cli(
         ValidatorCmdForArgTestMulti, ["--level", "3", "--mode", "fast", "--tag", ""]
     )
 end

@@ -571,7 +571,7 @@ function generate_app(
         "launcher_language" => string(launcher_language),
         "precompile" => precompile === nothing ? "" : abspath(precompile),
     )
-    content[name * ".oracli.toml"] = sprint(io -> TOML.print(io, manifest))
+    content[name * ".OraCLI.toml"] = sprint(io -> TOML.print(io, manifest))
     filenames = sort!(collect(keys(content)))
     startup_launcher && launcher_language == :C && push!(filenames, launcher_name)
     @info "Checking application output paths" output = output_dir files = length(filenames)

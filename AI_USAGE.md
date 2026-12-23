@@ -1,6 +1,6 @@
 # AI-assisted development disclosure
 
-Oracli is authored and maintained by Songtao Gui. OpenAI ChatGPT and Codex were used
+OraCLI is authored and maintained by Songtao Gui. OpenAI ChatGPT and Codex were used
 as development assistance during design discussions, code review, implementation
 and refactoring, test development, documentation, and repository automation.
 

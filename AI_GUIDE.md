@@ -1,14 +1,14 @@
-# Oracli: AI Coding Reference
+# OraCLI: AI Coding Reference
 
-Julia >=1.11. `using Oracli` imports the unified DSL, runtime, and validator API.
-OracliRuntime is no longer separately published; migrate imports to Oracli.
+Julia >=1.11. `using OraCLI` imports the unified DSL, runtime, and validator API.
+OracliRuntime is no longer separately published; migrate imports to OraCLI.
 Parse into typed fields, not dictionaries. Keep expensive imports outside schemas.
 
 ## Minimal application
 
 ```julia
 module MyTool
-using Oracli
+using OraCLI
 @CMD_MAIN Options begin
     @CMD_USAGE "mytool [OPTIONS] INPUT"
     @CMD_DESC "Process a dataset."
@@ -24,7 +24,7 @@ main(args) = run_app(handle, Options, args)
 end
 ```
 
-Script: `exit(MyTool.main(ARGS))`. Package: `src/MyTool.jl`, Oracli dependency,
+Script: `exit(MyTool.main(ARGS))`. Package: `src/MyTool.jl`, OraCLI dependency,
 `main(args)` binding. Parse directly: `parse_cli(MyTool.Options, ["-n", "5", "data.csv"])`.
 
 ## Declarations
@@ -145,7 +145,7 @@ generate_app(MyTool.Options; name="mytool", output="bin",
 
 `generate_completion(T; shell=:bash, prog="mytool")`: Bash/Zsh/Fish source.
 `generate_default_config(T)`: TOML; `save_default_config("defaults.toml", T)`: write.
-Pkg Apps may call `run_app` through ordinary `@main`, but do not translate Oracli launch aliases.
+Pkg Apps may call `run_app` through ordinary `@main`, but do not translate OraCLI launch aliases.
 Test typed fields, rejection, subcommands, help without backend load, and actual
 launcher threads/argv/exit codes. Details: `docs/src/man/`, `docs/src/lib/public.md`.
 

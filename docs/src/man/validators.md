@@ -3,10 +3,10 @@
 ## Describe a predicate
 
 `ValidatorSpec` stores a name, a message, and a predicate. Use it directly
-without importing Oracli's macros:
+without importing OraCLI's macros:
 
 ```@example validators
-using Oracli
+using OraCLI
 positive_limit = V_AND(V_num_positive(), V_num_max(100))
 (validator_fn(positive_limit)(12), validator_message(positive_limit))
 ```
@@ -61,7 +61,7 @@ Keep validator configuration errors separate from invalid user values. Prefer
 pure predicates where practical and let unexpected implementation errors remain
 exceptions. Compose cheap rejection checks before expensive ones.
 
-In an Oracli command, attach a descriptor with `@ARG_TEST name vfun=spec` for a
+In an OraCLI command, attach a descriptor with `@ARG_TEST name vfun=spec` for a
 whole value or `@ARG_STREAM name vfun=spec` for vector elements. An explicit
 `vmsg` overrides the descriptor message. Value checks skip `nothing` and run
 before business loading; they do not apply to `@ARG_JULIA` declarations.
@@ -119,7 +119,7 @@ callable objects explicitly with `ValidatorSpec`.
    boundaries, default keywords, invalid-configuration policy, return semantics,
    filesystem/process effects, and platform limitations. Do not shorten an existing
    contract merely to match another function's formatting.
-4. Export the constructor in `src/Oracli.jl`, update the [Validator Catalogue](validator_catalogue.md),
+4. Export the constructor in `src/OraCLI.jl`, update the [Validator Catalogue](validator_catalogue.md),
    and add focused tests beside the existing `test/units/arg_validator_*` files.
 5. Cover accepted/rejected inputs, boundary values, composition, message precedence,
    and CLI integration. Filesystem tests should use temporary directories; command
@@ -129,5 +129,5 @@ callable objects explicitly with `ValidatorSpec`.
    uncontrolled work to application precompile workloads.
 
 There is no implicit plugin registry: a downstream application can define and compose
-its own descriptors without modifying Oracli. Keep domain-specific additions optional
+its own descriptors without modifying OraCLI. Keep domain-specific additions optional
 at the application level unless their contracts are sufficiently general for this library.

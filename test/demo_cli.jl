@@ -1,10 +1,10 @@
 #!/usr/bin/env julia
-using Oracli
+using OraCLI
 
 @CMD_MAIN DemoCLI begin
     @CMD_USAGE "demo [OPTIONS] [SUBCOMMAND]"
     @CMD_VERSION "0.1.2"
-    @CMD_DESC "Integration test CLI for Oracli.jl"
+    @CMD_DESC "Integration test CLI for OraCLI.jl"
     @CMD_EPILOG "Use --help on main or subcommands for details."
     @ARG_OPT Float64 ratio "-r" "--ratio" default = 0.5
 

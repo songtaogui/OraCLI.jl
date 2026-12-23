@@ -1,7 +1,7 @@
 # Runtime and Application Tools Reference
 
 ```@autodocs
-Modules = [Oracli]
+Modules = [OraCLI]
 Private = false
 Order = [:type, :function, :constant]
 Pages = ["Runtime/types.jl", "Runtime/errors.jl", "Runtime/api.jl", "Runtime/app.jl",

@@ -2,7 +2,7 @@
 
 ## Inspect metadata
 
-`clidef(CommandType)` returns a `CliDef` for an Oracli-generated type.
+`clidef(CommandType)` returns a `CliDef` for an OraCLI-generated type.
 `CliDef` contains `args`, `subcommands`, command text, `relations`, `arg_groups`,
 and root-only `julia_args`. `ArgDef` describes a business field;
 `JuliaLaunchOption` describes a pre-Julia option and does not represent a parsed
@@ -12,7 +12,7 @@ does not regenerate parser code.
 You can construct standalone definitions for rendering tools:
 
 ```@example runtime
-using Oracli
+using OraCLI
 definition = CliDef(
     cmd_name="report",
     description="Generate a report.",
@@ -74,7 +74,7 @@ are not a self-contained or relocatable Julia distribution.
 
 `precompile` accepts a trusted script path executed during generation with
 startup files disabled. It does not produce a sysimage or persist ordinary JIT
-compilation automatically. The Oracli launcher tutorial contains the complete
+compilation automatically. The OraCLI launcher tutorial contains the complete
 build contract and examples.
 
 For a build driver, use `using Pkg; Pkg.precompile(; strict=true)` after preparing

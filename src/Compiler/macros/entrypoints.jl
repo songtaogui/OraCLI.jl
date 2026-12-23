@@ -3,7 +3,7 @@
         ...
     end
 
-Define a complete Oracli command schema and generate the parser/dispatch implementation for `TypeName`.
+Define a complete OraCLI command schema and generate the parser/dispatch implementation for `TypeName`.
 
 `@CMD_MAIN` is the top-level DSL entrypoint. It validates the command declaration at macro-expansion time and
 builds a typed command result with support for options, positionals, validators, argument relations, help metadata,
@@ -15,7 +15,7 @@ version handling, and subcommands.
 
 - The second argument **must** be a `begin ... end` block.
 - The first argument **must** be a plain type-name `Symbol` (dotted names are not supported).
-- Inside the block, only Oracli DSL macros are allowed (non-macro statements are rejected).
+- Inside the block, only OraCLI DSL macros are allowed (non-macro statements are rejected).
 
 ---
 

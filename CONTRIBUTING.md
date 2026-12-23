@@ -1,4 +1,4 @@
-# Contributing to Oracli
+# Contributing to OraCLI
 
 Bug reports, documentation improvements, focused fixes, and new validators are
 welcome. Discuss public API changes in an issue before implementing a large change.

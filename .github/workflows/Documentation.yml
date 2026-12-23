@@ -34,7 +34,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           DOCUMENTER_KEY: ${{ secrets.DOCUMENTER_KEY }}
-          DOCS_DEPLOY: ${{ github.event_name != 'pull_request' && github.repository == 'songtaogui/Oracli.jl' }}
+          DOCS_DEPLOY: ${{ github.event_name != 'pull_request' && github.repository == 'songtaogui/OraCLI.jl' }}
       - uses: actions/upload-artifact@v4
         with:
           name: documentation

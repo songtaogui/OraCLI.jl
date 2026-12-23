@@ -14,7 +14,7 @@
         setup_command = `$(Base.julia_cmd()) --startup-file=no -e $setup`
         run(addenv(setup_command, "JULIA_PKG_PRECOMPILE_AUTO" => "0"))
         verification = """
-        using Oracli
+        using OraCLI
         using PrecompileProbe
         @assert CliDef(PrecompileProbe.Options) === clidef(PrecompileProbe.Options)
         options = parse_cli(PrecompileProbe.Options, String[])

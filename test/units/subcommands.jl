@@ -51,7 +51,7 @@ end
             parse_cli(AppCmdForTest, ["run", "--help"])
             @test false
         catch e
-            @test e isa Oracli.ArgHelpRequested
+            @test e isa OraCLI.ArgHelpRequested
             @test occursin("run", e.message)
             @test occursin("Task id", e.message)
         end
@@ -62,7 +62,7 @@ end
             parse_cli(AppCmdForTest, ["--help"])
             @test false
         catch e
-            @test e isa Oracli.ArgHelpRequested
+            @test e isa OraCLI.ArgHelpRequested
             @test occursin("Subcommands:", e.message)
             @test occursin("run", e.message)
             @test occursin("echo", e.message)
@@ -111,13 +111,13 @@ end
     end
 
     @testset "unknown option is not consumed as positional" begin
-        @test_throws Oracli.ArgParseError parse_cli(
+        @test_throws OraCLI.ArgParseError parse_cli(
             GlobalAfterSubcommandForTest, ["run", "-f", "ABC", "--unknown"]
         )
     end
 
     @testset "subcommand unknown option is not consumed as positional" begin
-        @test_throws Oracli.ArgParseError parse_cli(
+        @test_throws OraCLI.ArgParseError parse_cli(
             GlobalAfterSubcommandForTest, ["run", "-f", "ABC", "-x", "out.txt"]
         )
     end

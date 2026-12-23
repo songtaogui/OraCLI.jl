@@ -1,4 +1,4 @@
-module Oracli
+module OraCLI
 
 using Dates: Dates, DateTime, datetime2unix
 using TOML: TOML
@@ -86,7 +86,7 @@ export V_cmd_inpath, V_cmd_executable
 export V_cmd_version_ge,
     V_cmd_version_le, V_cmd_version_eq, V_cmd_version_gt, V_cmd_version_lt
 
-"""Create a module-qualified reference to an Oracli implementation binding."""
+"""Create a module-qualified reference to an OraCLI implementation binding."""
 _gr(name::Symbol) = GlobalRef(@__MODULE__, name)
 
 include("Runtime/types.jl")

@@ -80,10 +80,10 @@ end
         @test occursin("--project", text)
         @test occursin(
             "launch-demo-julia.jl",
-            read(joinpath(directory, "launch-demo.oracli.toml"), String),
+            read(joinpath(directory, "launch-demo.OraCLI.toml"), String),
         )
 
-        csource = Oracli._launcher_c(
+        csource = OraCLI._launcher_c(
             clidef(JuliaLaunchDemo), directory, joinpath(directory, "entry.jl")
         )
         @test occursin("#include", csource)
@@ -125,10 +125,10 @@ end
 end
 
 function launcher_compiler()
-    haskey(ENV, "ORACLI_TEST_COMPILER") && return Cmd(
+    haskey(ENV, "OraCLI_TEST_COMPILER") && return Cmd(
         vcat(
-            [ENV["ORACLI_TEST_COMPILER"]],
-            split(get(ENV, "ORACLI_TEST_COMPILER_ARGS", "")),
+            [ENV["OraCLI_TEST_COMPILER"]],
+            split(get(ENV, "OraCLI_TEST_COMPILER_ARGS", "")),
         ),
     )
     for name in ("cc", "gcc", "clang")
@@ -159,7 +159,7 @@ end
 @testset "executable launcher integration" begin
     compiler = launcher_compiler()
     languages = compiler === nothing ? (:native,) : (:native, :C)
-    compiler === nothing && @test_skip "C compiler unavailable; set ORACLI_TEST_COMPILER"
+    compiler === nothing && @test_skip "C compiler unavailable; set OraCLI_TEST_COMPILER"
     mktempdir() do root
         fixture = joinpath(root, "LauncherFixture", "src")
         mkpath(fixture)
@@ -190,7 +190,7 @@ end
                     colored = read(joinpath(directory, "demo-help-color.txt"), String)
                     @test !occursin('\e', plain)
                     @test occursin('\e', colored)
-                    @test Oracli._plain_help(colored) == plain
+                    @test OraCLI._plain_help(colored) == plain
                     for help_args in (
                         String[],
                         ["-h"],
@@ -212,7 +212,7 @@ end
                             (2, ["input"])
                     elseif !Sys.iswindows() && Sys.which("script") !== nothing
                         shell_command =
-                            join(Oracli._shell_quote.(command.exec), " ") * " --help"
+                            join(OraCLI._shell_quote.(command.exec), " ") * " --help"
                         tty_command = if Sys.isapple()
                             `script -q /dev/null $command --help`
                         else

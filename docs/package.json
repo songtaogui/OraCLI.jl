@@ -1,5 +1,5 @@
 {
-  "name": "oracli-docs",
+  "name": "OraCLI-docs",
   "devDependencies": {
     "@types/node": "^25.3.5",
     "@types/markdown-it-footnote": "^3.0.4"

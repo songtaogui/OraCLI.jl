@@ -1,5 +1,5 @@
 @CMD_MAIN MergeSourceRegression begin
-    @ARG_OPT String host "--host" env = "ORACLI_TEST_HOST" default = "default"
+    @ARG_OPT String host "--host" env = "OraCLI_TEST_HOST" default = "default"
     @ARG_OPT String text "--text"
     @ARG_MULTI String tag "--tag"
     @ARG_FLAG verbose "--verbose"
@@ -27,7 +27,7 @@ end
 @CMD_MAIN MergeSubcommandRegression begin
     @ARG_OPT String root "--root"
     @CMD_SUB "child" begin
-        @ARG_OPT String text "--text" env = "ORACLI_TEST_CHILD"
+        @ARG_OPT String text "--text" env = "OraCLI_TEST_CHILD"
         @POS_OPT String input
     end
 end
@@ -130,7 +130,7 @@ end
     end
 
     @testset "explicit environments and subcommand sources" begin
-        withenv("ORACLI_TEST_HOST" => "process", "ORACLI_TEST_CHILD" => "process-child") do
+        withenv("OraCLI_TEST_HOST" => "process", "OraCLI_TEST_CHILD" => "process-child") do
             @test parse_cli(MergeSourceRegression, String[]; env=Dict()).host == "default"
             @test parse_cli(MergeSourceRegression, String[]).host == "process"
             result = parse_cli(MergeSubcommandRegression, ["child"]; env=Dict())
@@ -138,7 +138,7 @@ end
             result = parse_cli(
                 MergeSubcommandRegression,
                 ["child"];
-                env=Dict("ORACLI_TEST_CHILD" => "explicit"),
+                env=Dict("OraCLI_TEST_CHILD" => "explicit"),
             )
             @test result.subcommand_args.text == "explicit"
         end

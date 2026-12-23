@@ -3,12 +3,12 @@
 layout: home
 
 hero:
-  name: "Oracli.jl"
+  name: "OraCLI.jl"
   text: "Define once. Build your CLI."
   tagline: "A declarative, strongly typed CLI framework for Julia."
   image:
     src: /logo.svg
-    alt: Oracli.jl
+    alt: OraCLI.jl
   actions:
     - theme: brand
       text: Get Started
@@ -18,13 +18,13 @@ hero:
       link: /lib/public.md
     - theme: alt
       text: View on GitHub
-      link: https://github.com/songtaogui/Oracli.jl
+      link: https://github.com/songtaogui/OraCLI.jl
 ---
 ```
 
 ## Overview
 
-Oracli turns a declarative Julia command schema into a typed command-line parser.
+OraCLI turns a declarative Julia command schema into a typed command-line parser.
 Use it to build research tools, data-processing programs, and application front
 ends without maintaining separate definitions for parsing and help output.
 
@@ -40,9 +40,9 @@ The package combines:
 - Fixed-width static help that can be printed without starting Julia.
 - Completion snippets for Bash, Zsh, and Fish.
 
-**Oracli** now owns the DSL and runtime in one package. `using Oracli` provides
+**OraCLI** now owns the DSL and runtime in one package. `using OraCLI` provides
 metadata, parsing, rendering, execution wrappers, validators, and packaging helpers.
-The former OracliRuntime implementation is included in Oracli; no companion package is published.
+The former OracliRuntime implementation is included in OraCLI; no companion package is published.
 See [Architecture and Migration](man/architecture.md) for the seven source layers.
 
 Start with [Get Started](man/getstarted.md), keep the

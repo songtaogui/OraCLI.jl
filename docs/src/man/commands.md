@@ -15,7 +15,7 @@ explicit help flags.
 ## 2. Add options
 
 ```@example command_options
-using Oracli
+using OraCLI
 @CMD_MAIN ServerOptions begin
     @ARG_REQ String host "--host" help="Bind address"
     @ARG_OPT Int port "-p" "--port" default=8080 help_name="PORT"
@@ -41,7 +41,7 @@ name/metavariable without changing the Julia field name or conversion type.
 ## 3. Add positional arguments
 
 ```@example command_positionals
-using Oracli
+using OraCLI
 @CMD_MAIN FilesOptions begin
     @POS_REQ String input
     @POS_OPT String output default="result.txt"
@@ -84,7 +84,7 @@ relations apply to option-style business arguments and are explained in
 ## 6. Add a subcommand
 
 ```@example command_subcommands
-using Oracli
+using OraCLI
 @CMD_MAIN ToolOptions begin
     @ARG_FLAG verbose "-v" "--verbose"
     @CMD_SUB "inspect" "Inspect a file" begin

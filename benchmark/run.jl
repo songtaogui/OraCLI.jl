@@ -1,4 +1,4 @@
-using Oracli
+using OraCLI
 using Statistics: median
 
 @CMD_MAIN BenchmarkOptions begin
@@ -49,6 +49,6 @@ println(
 println(
     "Fresh import seconds: ",
     benchmark_process(
-        `$(Base.julia_cmd()) --startup-file=no --project=$project -e 'using Oracli'`
+        `$(Base.julia_cmd()) --startup-file=no --project=$project -e 'using OraCLI'`
     ),
 )

@@ -1,11 +1,16 @@
 # Unreleased
 
+- Rename the package and module from `Oracli` to `OraCLI` for registration.
+  Update imports to `using OraCLI`; the package UUID remains unchanged.
+- Generated launcher manifests now use the `.OraCLI.toml` suffix instead of
+  `.oracli.toml`.
+
 ## 1.0.0 — unified package and parser hardening
 
-- Merge the implementation into Oracli with Compiler, Runtime, Help, Sources,
+- Merge the implementation into OraCLI with Compiler, Runtime, Help, Sources,
   Validators, Launchers, and a separate Utils source directory.
-- Publish only Oracli; migrate former OracliRuntime consumers to `using Oracli`.
-  Remove OracliRuntime, Reexport, and unused MacroTools dependencies from Oracli.
+- Publish only OraCLI; migrate former OracliRuntime consumers to `using OraCLI`.
+  Remove OracliRuntime, Reexport, and unused MacroTools dependencies from OraCLI.
 - Cache parse plans, scan argv without repeated deletion, and merge sources by field.
 - Preserve attached option-value boundaries and standalone delimiter semantics.
 - Isolate explicit environments; support nested subcommand configuration tables and
@@ -86,4 +91,4 @@ add `@CMD_AUTOHELP` for `@CMD_MAIN` and `@CMD_SUB` to turn on auto help msg if n
 
 No longer use `_` as the prefix of inner functions.
 
-## 2. Rename module: Oracli.jl
+## 2. Rename module: OraCLI.jl

@@ -160,7 +160,7 @@ shell source or C source.
 
 All returned paths name generated files. Assets can include the entry script,
 help text, styled help, a Julia help string, native helpers or C source/binary,
-and a `.oracli.toml` manifest. Keep the assets together at their generated paths.
+and a `.OraCLI.toml` manifest. Keep the assets together at their generated paths.
 The launcher captures absolute project, executable, entry, and help paths; it
 works from a different working directory but is not relocatable. Rebuild after
 moving the installation or changing the Julia executable.
@@ -196,7 +196,7 @@ Subcommand text assets use declaration-order numeric names such as
 usage path contains the executable and actual subcommand name. All pages use
 the same configured template and fixed width. The Julia string asset still
 defines only `ROOT_HELP`; subcommand launcher pages are text assets. Regenerate
-the application after changing commands, help settings, or the Oracli version.
+the application after changing commands, help settings, or the OraCLI version.
 
 The width is fixed at build time; no launcher reflow or width variants exist.
 Plain/styled assets share one template rendering. Redirected output and
@@ -214,7 +214,7 @@ themselves create a pre-Julia argument interception path.
 The `precompile` keyword is a **build-time script hook**, not a cache format.
 Use two separate files: a driver executed by `generate_app`, and representative
 workloads included in your application package during package precompilation.
-Oracli does not automatically include the driver in the CLI or embed compiled
+OraCLI does not automatically include the driver in the CLI or embed compiled
 Julia methods in the C executable.
 
 A minimal driver, stored as `build/precompile.jl` in your application:

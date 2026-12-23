@@ -260,7 +260,7 @@ Behavior:
 - Produces a field of type `T`.
 - The option must be provided exactly once; missing value triggers a parse error.
 - Multiple occurrences of the same logical option are rejected.
-- Input text is converted using Oracli value parsing (`parse_value`).
+- Input text is converted using OraCLI value parsing (`parse_value`).
 - If `vfun` is provided, post-parse validation is applied as `vfun(value) == true`.
 - If `vmsg` is provided, it is used as custom failure text.
 - `vmsg` requires `vfun`.
@@ -318,7 +318,7 @@ Behavior:
 - After that initial resolution, if the final value is still `nothing` and `fallback=other_arg` is provided,
   the argument takes the final resolved value of `other_arg`.
 - CLI input and environment input are parsed as `T`.
-- `default` is converted to `T` using Oracli default conversion.
+- `default` is converted to `T` using OraCLI default conversion.
 - Multiple occurrences of the same logical option are rejected.
 - If `vfun` is provided, validation is applied only when value is non-`nothing`.
 - If `vmsg` is provided, it is used as custom failure text.
@@ -485,7 +485,7 @@ Behavior:
 - Produces a field of type `T`.
 - Consumes the next positional token.
 - Missing token triggers a parse error.
-- Parsed using Oracli value parsing (`parse_value`).
+- Parsed using OraCLI value parsing (`parse_value`).
 - If `vfun` is provided, post-parse validation is applied as `vfun(value) == true`.
 - If `vmsg` is provided, it is used as custom failure text.
 - `vmsg` requires `vfun`.
@@ -523,7 +523,7 @@ Behavior:
   3. `default=...`
   4. `nothing`
 - CLI input and environment input are parsed as `T`.
-- `default` is converted to `T` using Oracli default conversion.
+- `default` is converted to `T` using OraCLI default conversion.
 - If `fallback=other_arg` is provided and the value is still `nothing`, this argument takes the final resolved value of `other_arg`.
 - If `vfun` is provided, validation is applied only when value is non-`nothing`.
 - If `vmsg` is provided, it is used as custom failure text.
@@ -863,9 +863,9 @@ Constraints:
 
 ## Built-in validator helpers
 
-`@ARG_TEST` works well with Oracli's built-ins:
+`@ARG_TEST` works well with OraCLI's built-ins:
 
-For example: (See the Oracli validator catalogue for all available validators)
+For example: (See the OraCLI validator catalogue for all available validators)
 
 - Numeric
     - [`V_num_min(minv)`](@ref)
@@ -947,7 +947,7 @@ Constraints:
 
 ## Built-in validator helpers
 
-For example: (See the Oracli validator catalogue for all available validators)
+For example: (See the OraCLI validator catalogue for all available validators)
 
 - Numeric
     - [`V_num_min(minv)`](@ref)

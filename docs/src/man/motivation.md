@@ -5,7 +5,7 @@
 A command-line program has two distinct workloads. It must explain and validate
 its interface, and it must perform its actual computation. The former should
 not require loading a plotting stack, a database driver, or an analysis backend.
-Oracli lets you express the interface as metadata and generated parsing code,
+OraCLI lets you express the interface as metadata and generated parsing code,
 then enter the application through a small help-aware wrapper.
 
 Typed fields make the boundary explicit. If parsing succeeds, application code
@@ -19,7 +19,7 @@ The following comparison concerns interface design, not measured speed rankings.
 Startup performance depends on your Julia version, dependency graph, workload,
 and packaging. Benchmark your real application before making latency claims.
 
-| Approach | When to consider it | Oracli's emphasis |
+| Approach | When to consider it | OraCLI's emphasis |
 |:--|:--|:--|
 | Handwritten `ARGS` handling | Tiny, stable interfaces | Avoid duplicating conversion, help, and error handling as interfaces grow |
 | ArgParse.jl | A settings/table-driven parsing interface | Macro declarations generate a concrete result type |
@@ -49,7 +49,7 @@ before creating that process.
 
 ## Explicit tradeoffs
 
-Oracli intentionally treats Julia launch options separately from business fields.
+OraCLI intentionally treats Julia launch options separately from business fields.
 It does not duplicate Julia's catalogue of valid startup values. It does reject
 missing option values and unsupported declaration shapes, because those are
 required to preserve argument boundaries. Static help freezes formatting at

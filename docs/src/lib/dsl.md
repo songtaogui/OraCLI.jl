@@ -1,7 +1,7 @@
 # Command DSL Reference
 
 ```@autodocs
-Modules = [Oracli]
+Modules = [OraCLI]
 Private = false
 Order = [:macro]
 ```
@@ -12,7 +12,7 @@ These exported diagnostic helpers are retained for compatibility. Applications n
 use the declaration macros instead of calling compiler diagnostics directly.
 
 ```@autodocs
-Modules = [Oracli]
+Modules = [OraCLI]
 Private = false
 Order = [:function]
 Pages = ["Compiler/errors.jl"]

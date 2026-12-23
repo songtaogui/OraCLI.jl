@@ -1,6 +1,6 @@
 module PrecompileProbe
 
-using Oracli
+using OraCLI
 
 @CMD_MAIN Options begin
     @ARG_OPT String first "--first" fallback = second

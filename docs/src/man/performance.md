@@ -16,7 +16,7 @@ on the payload without changing every command's public type.
 ## A runnable application workload
 
 `examples/PrecompiledCLI` is an importable package with a concrete schema and
-PrecompileTools workloads for successful parsing, help, and errors. From the Oracli root:
+PrecompileTools workloads for successful parsing, help, and errors. From the OraCLI root:
 
 ```sh
 julia --project=examples/PrecompiledCLI -e 'using Pkg; Pkg.develop(path="."); Pkg.instantiate(); Pkg.precompile()'

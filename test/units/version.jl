@@ -24,7 +24,7 @@ end
                 parse_cli(VersionCmdForTest, argv)
                 @test false
             catch e
-                @test e isa Oracli.ArgHelpRequested
+                @test e isa OraCLI.ArgHelpRequested
                 @test occursin("VersionCmdForTest 1.0.0", e.message)
             end
         end
@@ -35,7 +35,7 @@ end
             parse_cli(VersionCmdForTest, ["serve", "--version"])
             @test false
         catch e
-            @test e isa Oracli.ArgHelpRequested
+            @test e isa OraCLI.ArgHelpRequested
             @test occursin("serve 2.3.4", e.message)
         end
     end
@@ -49,7 +49,7 @@ end
             )
             @test false
         catch e
-            @test e isa Oracli.ArgHelpRequested
+            @test e isa OraCLI.ArgHelpRequested
             @test occursin("serve OVERRIDE", e.message)
         end
     end

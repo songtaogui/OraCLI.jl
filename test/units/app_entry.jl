@@ -1,6 +1,6 @@
 module AppEntryTests
 
-using Oracli
+using OraCLI
 using Test
 
 const DEFAULT_CALLS = Ref(0)

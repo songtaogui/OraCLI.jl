@@ -208,53 +208,53 @@ end
 
 @testset "edge coverage: parser utility branches" begin
     @testset "split multiflag rejects non ascii and invalid chars" begin
-        @test_throws Oracli.ArgParseError Oracli.split_multiflag("-é")
-        @test_throws Oracli.ArgParseError Oracli.split_multiflag("-a_")
+        @test_throws OraCLI.ArgParseError OraCLI.split_multiflag("-é")
+        @test_throws OraCLI.ArgParseError OraCLI.split_multiflag("-a_")
     end
 
     @testset "split arguments with negative literal in short head" begin
-        v = Oracli.split_arguments(["-a1.5"])
+        v = OraCLI.split_arguments(["-a1.5"])
         @test v == ["-a", "1.5"]
     end
 
     @testset "pop_value_last and pop_value behavior" begin
         args1 = ["--name", "a", "--name", "b", "tail"]
-        v, seen = Oracli.pop_value_last!(args1, ["--name"], false)
+        v, seen = OraCLI.pop_value_last!(args1, ["--name"], false)
         @test seen == true
         @test v == "b"
         @test args1 == ["tail"]
 
         args2 = ["--name", ""]
-        @test_throws Oracli.ArgParseError Oracli.pop_value!(args2, ["--name"], false)
+        @test_throws OraCLI.ArgParseError OraCLI.pop_value!(args2, ["--name"], false)
 
         args3 = ["--name", ""]
-        v3 = Oracli.pop_value!(args3, ["--name"], true)
+        v3 = OraCLI.pop_value!(args3, ["--name"], true)
         @test v3 == ""
 
         args4 = ["--name", "--other"]
-        @test_throws Oracli.ArgParseError Oracli.pop_value!(args4, ["--name"], true)
+        @test_throws OraCLI.ArgParseError OraCLI.pop_value!(args4, ["--name"], true)
     end
 
     @testset "parse generic fallback branch" begin
         struct CtorOnlyType
             x::String
         end
-        val = Oracli.parse_value(CtorOnlyType, "abc", "k")
+        val = OraCLI.parse_value(CtorOnlyType, "abc", "k")
         @test val == CtorOnlyType("abc")
 
         struct BadType end
-        @test_throws Oracli.ArgParseError Oracli.parse_value(BadType, "abc", "b")
+        @test_throws OraCLI.ArgParseError OraCLI.parse_value(BadType, "abc", "b")
     end
 
     @testset "convert_default error branch" begin
-        @test_throws Oracli.ArgParseError Oracli.convert_default(Int, "x", "n")
+        @test_throws OraCLI.ArgParseError OraCLI.convert_default(Int, "x", "n")
     end
 
     @testset "locate_subcommand strict_unknown_option false path" begin
         sub_names = ["run"]
         needv = Set(["-p", "--port"])
         nov = Set(["-v"])
-        s, i = Oracli.locate_subcommand(
+        s, i = OraCLI.locate_subcommand(
             ["--unknown", "run"], sub_names, needv, nov; strict_unknown_option=false
         )
         @test s == "run"
@@ -265,7 +265,7 @@ end
         sub_names = ["run"]
         needv = Set(["-p"])
         nov = Set(["-v", "-q"])
-        @test_throws Oracli.ArgParseError Oracli.locate_subcommand(
+        @test_throws OraCLI.ArgParseError OraCLI.locate_subcommand(
             ["-vpq", "1", "run"], sub_names, needv, nov
         )
     end
@@ -306,7 +306,7 @@ end
 
 @testset "edge coverage: runtime behavior" begin
     @testset "allow_empty_option_value switch" begin
-        @test_throws Oracli.ArgParseError parse_cli(EmptyValueCmd, ["--name", ""])
+        @test_throws OraCLI.ArgParseError parse_cli(EmptyValueCmd, ["--name", ""])
 
         obj = parse_cli(EmptyValueCmd, ["--name", ""]; allow_empty_option_value=true)
         @test obj.name == ""
@@ -317,7 +317,7 @@ end
         @test obj.verbose == true
         @test obj.src == "file.txt"
 
-        @test_throws Oracli.ArgParseError parse_cli(
+        @test_throws OraCLI.ArgParseError parse_cli(
             NoExtraMainCmd, ["file.txt", "--unknown"]
         )
     end
@@ -327,7 +327,7 @@ end
         @test obj1.subcommand == "open"
         @test obj1.subcommand_args.target == "t"
 
-        @test_throws Oracli.ArgParseError parse_cli(
+        @test_throws OraCLI.ArgParseError parse_cli(
             AllowExtraSubCmd, ["strict", "t", "--x"]
         )
     end
@@ -337,7 +337,7 @@ end
             parse_cli(HelpNameCmd, ["--help"])
             @test false
         catch e
-            @test e isa Oracli.ArgHelpRequested
+            @test e isa OraCLI.ArgHelpRequested
             @test occursin("SRC", e.message)
         end
     end
