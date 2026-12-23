@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/logo.svg" alt="OraCLI.jl logo" width="620">
+  <img src="assets/logo.svg" alt="OraCLI.jl logo" width="256" height="256">
 </p>
 
 # OraCLI.jl
