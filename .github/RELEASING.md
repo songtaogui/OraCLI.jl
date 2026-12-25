@@ -14,9 +14,14 @@ Only songtaogui/OraCLI.jl is published. Do not publish a runtime companion packa
   secret `DOCUMENTER_KEY`. Documenter and TagBot share this key. Never commit it.
   SSH-based pushes also allow documentation builds to run on TagBot-created tags;
   GITHUB_TOKEN-only tag pushes do not trigger follow-up workflows.
-- Connect the repository to Codecov and add `CODECOV_TOKEN` when required. Every
-  matrix job uploads an LCOV artifact even if Codecov is unavailable. Upload errors
-  are non-blocking; a green CI badge alone does not prove Codecov accepted data.
+- Activate the repository on Codecov and set its repository upload token as the
+  GitHub Actions secret `CODECOV_TOKEN`. Never commit the token.
+- Every matrix job validates `lcov.info` and uploads an LCOV artifact before the
+  Codecov step. Push/manual runs in the canonical repository upload to Codecov;
+  upload errors fail CI. Pull requests still run coverage tests and preserve
+  artifacts, but skip Codecov uploads so they do not require repository secrets.
+- After configuring Codecov, run CI and check both the upload step and the report
+  for that commit on Codecov. Confirm that the README coverage badge shows data.
 - Require CI and documentation checks in branch protection after their first run.
 
 Documentation pull requests build without deploying. Deployment is restricted to
@@ -31,9 +36,9 @@ executes contributor code with privileged secrets.
 3. Register the package/version with JuliaRegistrator when ready for General.
    TagBot only creates tags/releases after registration; manual dispatch is not a
    substitute for registration.
-4. For an unregistered GitHub-only release, create an annotated `v1.0.0` tag on the
-   tested commit and push it, then create the GitHub release. Never move an existing
-   published version tag. This does not make `Pkg.add("OraCLI")` work via General.
+4. Wait for registration to merge and let TagBot create the version tag and release
+   for the registered commit. Do not create tags/releases in advance or manually
+   retarget them to the latest master commit.
 5. Check tag-triggered documentation and the stable manual link after publication.
 
 The initial coverage thresholds are informational, not a claim of 100% coverage.
